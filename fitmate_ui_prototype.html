@@ -55,7 +55,7 @@
         </div>
       </div>
 
-      <!-- 3 Platform Switcher Buttons -->
+      <!-- 3 Platform Switcher Buttons (Mỗi phân hệ có màn hình Xác thực UC-01..03 riêng) -->
       <div class="flex items-center gap-1 bg-slate-800 p-1 rounded-xl border border-slate-700 w-full sm:w-auto justify-between sm:justify-start">
         <button id="role-btn-user" onclick="switchRole('user')" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 shadow transition flex items-center justify-center gap-1.5">
           <span>📱 User App</span>
@@ -97,25 +97,28 @@
           </div>
         </div>
 
-        <!-- App Header with Secondary Screen Pills (Profile, Plan, Privacy) -->
-        <div class="px-4 py-2 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <button onclick="switchUserTab('onboarding')" class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center border border-emerald-300" title="Hồ sơ & Sàng lọc PAR-Q+">
+        <!-- App Header with Secondary Screen Pills (Profile, Plan, Privacy, Logout) -->
+        <div id="user-app-topbar" class="px-4 py-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <button onclick="switchUserTab('onboarding')" class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center border border-emerald-300 shrink-0" title="Hồ sơ & Sàng lọc PAR-Q+">
               MA
             </button>
-            <div>
-              <p class="text-xs font-extrabold text-slate-900 leading-tight" id="user-app-header-title">Tổng quan Hôm nay</p>
-              <p class="text-xs text-emerald-600 font-semibold leading-tight" id="user-app-header-sub">🔥 14 ngày Streak · Giảm cân</p>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-900 leading-tight truncate" id="user-app-header-title">Tổng quan Hôm nay</p>
+              <p class="text-xs text-emerald-600 font-semibold leading-tight truncate" id="user-app-header-sub">🔥 14 ngày Streak · Giảm cân</p>
             </div>
           </div>
 
           <!-- Top-right quick actions inside mobile app -->
-          <div class="flex items-center gap-1">
-            <button onclick="switchUserTab('onboarding')" id="top-pill-onboarding" class="px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50">
-              🩺 Hồ sơ
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="switchUserTab('onboarding')" id="top-pill-onboarding" class="px-1.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50" title="Hồ sơ & PAR-Q+">
+              🩺
             </button>
-            <button onclick="switchUserTab('privacy')" id="top-pill-privacy" class="px-2 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100">
-              🔒 Quyền
+            <button onclick="switchUserTab('privacy')" id="top-pill-privacy" class="px-1.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100" title="Quyền riêng tư NĐ 356">
+              🔒
+            </button>
+            <button onclick="actionLogoutPlatform('user')" class="px-2 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-700" title="Đăng xuất để xem màn Đăng nhập / Đăng ký / Quên MK của User App">
+              Thoát
             </button>
           </div>
         </div>
@@ -127,7 +130,7 @@
       </div>
 
       <!-- NATIVE MOBILE BOTTOM TAB BAR (5 Primary Tabs) -->
-      <nav class="bg-white border-t border-slate-200 px-1 py-1.5 grid grid-cols-5 gap-0.5 shrink-0 select-none">
+      <nav id="user-app-bottomnav" class="bg-white border-t border-slate-200 px-1 py-1.5 grid grid-cols-5 gap-0.5 shrink-0 select-none">
         <button onclick="switchUserTab('dashboard')" id="u-bnav-dashboard" class="flex flex-col items-center justify-center py-1 rounded-xl text-emerald-600 font-bold">
           <span class="text-base leading-none">🏠</span>
           <span class="text-xs mt-1">Hôm nay</span>
@@ -156,8 +159,8 @@
     <aside class="w-full lg:w-96 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-4 shrink-0">
       <div class="border-b border-slate-200 pb-3">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Bảng Điều khiển Kiểm thử Luồng Mobile</span>
-        <h3 class="text-sm font-bold text-slate-900 mt-0.5">Chuyển nhanh 8 màn hình của User App</h3>
-        <p class="text-xs text-slate-500 mt-0.5">Trên điện thoại thật chỉ hiện khung Mobile. Bảng phụ này giúp nhóm mở nhanh từng Use Case khi thuyết trình với giảng viên.</p>
+        <h3 class="text-sm font-bold text-slate-900 mt-0.5">Chuyển nhanh 9 màn hình của User App</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Bao gồm màn hình Đăng nhập / Đăng ký / Quên mật khẩu riêng của Học viên (UC-01..03). Bấm từng nút để chuyển nhanh khi thuyết trình.</p>
       </div>
       <div id="user-flow-jumper" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-1.5"></div>
       <div id="user-srs-context-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5"></div>
@@ -180,22 +183,27 @@
           <div class="hidden sm:block w-20 h-4 bg-black rounded-full"></div>
           <span>5G · 🔋 94%</span>
         </div>
-        <div class="px-4 py-2.5 flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-full bg-sky-500 text-white font-extrabold text-xs flex items-center justify-center">
+        <div id="pt-app-topbar" class="px-4 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-sky-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
               HN
             </div>
-            <div>
+            <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <p class="text-xs font-extrabold leading-tight">HLV Trần Hoàng Nam</p>
-                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-bold">✓ Đã xác minh</span>
+                <p class="text-xs font-extrabold leading-tight truncate">HLV Trần Hoàng Nam</p>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-bold shrink-0">✓ M2</span>
               </div>
-              <p class="text-xs text-sky-300 leading-tight" id="pt-app-header-sub">FitMate PT App · 12 Học viên đang kèm</p>
+              <p class="text-xs text-sky-300 leading-tight truncate" id="pt-app-header-sub">FitMate PT App · 12 Học viên</p>
             </div>
           </div>
-          <button onclick="switchPtTab('profile')" class="px-2 py-1 rounded-lg bg-sky-900 border border-sky-700 text-xs font-semibold text-sky-100">
-            🎓 Hồ sơ
-          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="switchPtTab('profile')" class="px-2 py-1 rounded-lg bg-sky-900 border border-sky-700 text-xs font-semibold text-sky-100" title="Chứng chỉ & Gói tập">
+              🎓
+            </button>
+            <button onclick="actionLogoutPlatform('pt')" class="px-2 py-1 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-xs font-bold text-white" title="Đăng xuất để xem màn Đăng nhập / Đăng ký Đối tác của PT App">
+              Thoát
+            </button>
+          </div>
         </div>
       </div>
 
@@ -205,7 +213,7 @@
       </div>
 
       <!-- NATIVE MOBILE BOTTOM TAB BAR FOR PT APP (5 Tabs) -->
-      <nav class="bg-white border-t border-slate-200 px-1 py-1.5 grid grid-cols-5 gap-0.5 shrink-0 select-none">
+      <nav id="pt-app-bottomnav" class="bg-white border-t border-slate-200 px-1 py-1.5 grid grid-cols-5 gap-0.5 shrink-0 select-none">
         <button onclick="switchPtTab('students')" id="pt-bnav-students" class="flex flex-col items-center justify-center py-1 rounded-xl text-sky-600 font-bold">
           <span class="text-base leading-none">👥</span>
           <span class="text-xs mt-1">Học viên</span>
@@ -251,7 +259,11 @@
   <!-- PHÂN HỆ 3: ADMIN WEB (RESPONSIVE DESKTOP & MOBILE WEB PORTAL)         -->
   <!-- ===================================================================== -->
   <main id="role-view-admin" class="hidden flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-5">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- ADMIN WEB DEDICATED AUTH PORTAL (UC-01 Kích hoạt mã mời, UC-02 Đăng nhập 2FA, UC-03 Quên MK) -->
+    <div id="admin-auth-portal" class="hidden"></div>
+
+    <!-- ADMIN WEB AUTHENTICATED DASHBOARD -->
+    <div id="admin-dashboard-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       
       <!-- Admin Web Left Sidebar (Responsive: horizontal scrollable pills on mobile, vertical sidebar on lg+) -->
       <aside class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
@@ -260,16 +272,19 @@
             <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Phân hệ 3 · Admin Web</span>
             <h2 class="text-sm font-bold text-slate-900 mt-0.5">Cổng Quản trị Vận hành</h2>
           </div>
-          <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">FE-9 · REQ-15</span>
+          <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">SF-09</span>
         </div>
 
         <nav id="admin-sidebar-nav" class="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0"></nav>
 
-        <div class="hidden lg:block p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
           <p class="font-bold text-slate-800">👤 Quản trị viên trực:</p>
-          <p>Doãn Minh Hải (MSSV: 24021454)</p>
-          <p class="text-emerald-700 font-semibold">• 100% câu trả lời RAG có trích nguồn</p>
-          <p class="text-indigo-700 font-semibold">• Duyệt PT 2 mức (XĐ7)</p>
+          <p id="admin-active-name">Doãn Minh Hải (MSSV: 24021454)</p>
+          <p class="text-emerald-700 font-semibold">• Đã xác thực 2FA (BR-17)</p>
+          <p class="text-indigo-700 font-semibold">• Audit Trail bất biến (OR-AUD-05)</p>
+          <button onclick="actionLogoutPlatform('admin')" class="w-full mt-2 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">
+            🔓 Đăng xuất (Xem Cổng Đăng nhập Admin)
+          </button>
         </div>
       </aside>
 
@@ -279,18 +294,34 @@
     </div>
   </main>
 
+  <!-- ===================================================================== -->
+  <!-- MODAL: THANH TOÁN GÓI TẬP (UC-16: ESCROW PT 1-1 & FITMATE PREMIUM)    -->
+  <!-- ===================================================================== -->
+  <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="payment-modal-content" class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden max-h-[92vh] overflow-y-auto">
+      <!-- Rendered dynamically by app.js -->
+    </div>
+  </div>
+
   <!-- SCRIPTS -->
   <script>
 // ============================================================================
 // FITMATE (KHỎE CÙNG BẠN) - CENTRALIZED MOCK DATABASE & INITIAL STATE
-// Covers all 11 Domain Entities (Appendix A) & 18 Use Cases (UC-01..UC-18)
+// Covers all 11 Domain Entities (Appendix A) & 24 Use Cases (UC-01..UC-24)
 // ============================================================================
 
 window.FITMATE_INITIAL_STATE = {
   currentRole: 'user', // 'user' | 'pt' | 'admin'
-  currentUserTab: 'dashboard', // 'onboarding' | 'dashboard' | 'nutrition' | 'plan' | 'rag' | 'marketplace' | 'sessions' | 'privacy'
-  currentPtTab: 'students', // 'students' | 'schedule' | 'packages' | 'chat' | 'wallet'
-  currentAdminTab: 'rag_kb', // 'rag_kb' | 'pt_verify' | 'disputes' | 'ai_logs' | 'finance'
+  currentUserTab: 'dashboard', // 'auth' | 'onboarding' | 'dashboard' | 'nutrition' | 'plan' | 'rag' | 'marketplace' | 'sessions' | 'privacy'
+  currentPtTab: 'students', // 'auth' | 'students' | 'schedule' | 'chat' | 'wallet' | 'profile'
+  currentAdminTab: 'rag_kb', // 'rag_kb' | 'pt_verify' | 'disputes'
+  // 3 Independent Per-Platform Auth States (UC-01, UC-02, UC-03 tách riêng từng giao diện)
+  platformAuth: {
+    user: { loggedIn: false, mode: 'login', regStep: 1, forgotStep: 1, failedAttempts: 0, displayName: 'Lê Minh Anh', email: 'minhanh.le@uet.vnu.edu.vn', pendingReg: null },
+    pt: { loggedIn: false, mode: 'login', regStep: 1, forgotStep: 1, failedAttempts: 0, displayName: 'HLV Trần Hoàng Nam', email: 'hoangnam.pt@fitmate.vn', pendingReg: null },
+    admin: { loggedIn: false, mode: 'login', need2fa: false, regStep: 1, forgotStep: 1, failedAttempts: 0, displayName: 'Doãn Minh Hải (MSSV: 24021454)', email: 'admin.hai@fitmate.vn', pendingReg: null }
+  },
+  paymentReceipts: [],
 
   // 1. Entity: Hồ sơ người dùng (User Profile) & 2. Mục tiêu (Goal)
   userProfile: {
@@ -343,7 +374,7 @@ window.FITMATE_INITIAL_STATE = {
     }
   },
 
-  // Quyền chia sẻ dữ liệu với PT (UC-04 / REQ-09 / NĐ 356/2025/NĐ-CP)
+  // Quyền chia sẻ dữ liệu với PT (UC-06, UC-07 / REQ-09 / NĐ 356/2025/NĐ-CP)
   privacySharing: {
     assignedPtId: 'PT-01',
     assignedPtName: 'HLV Trần Hoàng Nam',
@@ -403,7 +434,7 @@ window.FITMATE_INITIAL_STATE = {
     { id: 'LOG-3', mealType: 'Bữa phụ chiều', time: '16:00', name: 'Sữa tươi tiệt trùng không đường Vinamilk', portion: '1 hộp 180ml', cal: 110, p: 6, c: 8, f: 6, method: '🏷️ Mã vạch 8934673100124' }
   ],
 
-  // 4. Entity: Kế hoạch tập luyện & thực đơn tự điều chỉnh hằng tuần (UC-07 / REQ-05)
+  // 4. Entity: Kế hoạch tập luyện & thực đơn tự điều chỉnh hằng tuần (UC-09 / REQ-05)
   weeklyPlan: {
     version: 'Tuần 4 (v4.2 – Đã tự điều chỉnh & HLV Hoàng Nam duyệt)',
     complianceRate: 92,
@@ -438,7 +469,7 @@ window.FITMATE_INITIAL_STATE = {
     ]
   },
 
-  // Ảnh cơ thể phân tích AI định kỳ (Release 3.0 - FE-6 / UC-12)
+  // Ảnh cơ thể phân tích AI định kỳ (Release 3.0 - SF-06 / UC-12)
   bodyPhotos: [
     { id: 'IMG-01', date: '15/10/2026 (Tuần 1)', weight: 58.0, waistEst: '71,5 cm', bodyFatEst: '27,8%', postureNote: 'Hơi đổ vai trước nhẹ (Forward Shoulder)', encrypted: true },
     { id: 'IMG-02', date: '11/11/2026 (Tuần 4)', weight: 55.8, waistEst: '68,2 cm (-3,3cm)', bodyFatEst: '25,4% (-2,4%)', postureNote: 'Trục vai và lưng trên cân đối hơn rõ rệt', encrypted: true }
@@ -452,7 +483,7 @@ window.FITMATE_INITIAL_STATE = {
     { id: 'DOC-04', title: 'Phác đồ Thực đơn Giảm mỡ Bền vững cho Sinh viên & Văn phòng VN 2026', category: 'Thực đơn Mẫu VN', version: 'v1.0', chunks: 315, status: 'PENDING', approvedBy: 'Chờ Admin duyệt & băm Vector', updatedAt: '10/11/2026' }
   ],
 
-  // 7. Entity: Hội thoại RAG Chatbot (UC-09, UC-10)
+  // 7. Entity: Hội thoại RAG Chatbot (UC-10, UC-11)
   ragConversation: [
     {
       sender: 'ai',
@@ -553,7 +584,7 @@ window.FITMATE_INITIAL_STATE = {
     ]
   },
 
-  // Danh sách học viên của PT Trần Hoàng Nam (PT App Dashboard - UC-16 / REQ-10)
+  // Danh sách học viên của PT Trần Hoàng Nam (PT App Dashboard - UC-20 / REQ-10)
   ptStudents: [
     {
       id: 'STU-01',
@@ -599,14 +630,14 @@ window.FITMATE_INITIAL_STATE = {
     }
   ],
 
-  // Tin nhắn Chat In-App gắn với Kế hoạch giữa PT và Học viên (FE-8 / UC-16)
+  // Tin nhắn Chat In-App gắn với Kế hoạch giữa PT và Học viên (SF-08 / UC-20)
   ptChatMessages: [
     { sender: 'pt', name: 'HLV Trần Hoàng Nam', time: '08:15', text: 'Chào Minh Anh, anh thấy trên Dashboard FitMate tuần qua em đi bộ đều 7.900 bước/ngày và giảm 0,4kg rất chuẩn! Chiều nay 18:00 mình tập Buổi 5 nhé.' },
     { sender: 'user', name: 'Lê Minh Anh', time: '08:42', text: 'Vâng anh Nam! Hôm qua em hơi mỏi gối phải nên em hỏi AI RAG, hệ thống đã đổi bài Squat sang Glute Bridge trong kế hoạch Tuần 4 rồi ạ.' },
     { sender: 'pt', name: 'HLV Trần Hoàng Nam', time: '08:50', text: 'Anh vừa bấm duyệt phác đồ đó trên PT App rồi. Trưa nay ăn Cơm tấm em nhớ chọn phần ít mỡ hành như gợi ý trong app nhé!' }
   ],
 
-  // Khiếu nại giao dịch Escrow trên Admin Web (UC-17, UC-18 / REQ-15)
+  // Khiếu nại giao dịch Escrow trên Admin Web (UC-21, UC-24 / REQ-15)
   adminDisputes: [
     {
       id: 'DSP-104',
@@ -672,7 +703,7 @@ function getTodayNutritionTotals() {
   );
 }
 
-// Recalculate BMR & TDEE (Mifflin-St Jeor) - UC-02 & UC-07
+// Recalculate BMR & TDEE (Mifflin-St Jeor) - UC-04 & UC-09
 function recalculateBmrTdee() {
   const u = state.userProfile;
   const s = u.gender === 'Nam' ? 5 : -161;
@@ -732,37 +763,62 @@ function actionSwitchMobileOs() {
 }
 
 function switchUserTab(tab) {
-  state.currentUserTab = tab;
+  if (tab === 'auth') {
+    state.platformAuth.user.loggedIn = false;
+    state.platformAuth.user.mode = 'login';
+    state.platformAuth.user.regStep = 1;
+    state.platformAuth.user.forgotStep = 1;
+    state.currentUserTab = 'auth';
+  } else {
+    state.platformAuth.user.loggedIn = true;
+    state.currentUserTab = tab;
+  }
   renderUserView();
 }
 
 function switchPtTab(tab) {
-  state.currentPtTab = tab;
+  if (tab === 'auth') {
+    state.platformAuth.pt.loggedIn = false;
+    state.platformAuth.pt.mode = 'login';
+    state.platformAuth.pt.regStep = 1;
+    state.platformAuth.pt.forgotStep = 1;
+    state.currentPtTab = 'auth';
+  } else {
+    state.platformAuth.pt.loggedIn = true;
+    state.currentPtTab = tab;
+  }
   renderPtView();
 }
 
 function switchAdminTab(tab) {
+  state.platformAuth.admin.loggedIn = true;
   state.currentAdminTab = tab;
   renderAdminView();
 }
 
 // ============================================================================
-// 1. RENDER USER APP (MOBILE VIEWPORT + 8 COMPLETE FLOWS)
+// 1. RENDER USER APP (MOBILE VIEWPORT + 9 FLOWS INCL. DEDICATED USER AUTH)
 // ============================================================================
 const userFlowMeta = {
-  dashboard: { title: 'Tổng quan Hôm nay', icon: '🏠', uc: 'UC-03, UC-06, UC-08', desc: 'Đồng bộ tự động từ Apple HealthKit (iOS) / Health Connect (Android) kèm nút Ngắt kết nối nhanh (Phụ lục E).' },
-  onboarding: { title: 'Hồ sơ & Sàng lọc PAR-Q+', icon: '🩺', uc: 'UC-01, UC-02 (FE-1)', desc: 'Tự tính BMR/TDEE và sàng lọc chấn thương/bệnh nền ban đầu trước khi sinh kế hoạch tập.' },
-  nutrition: { title: 'Nhật ký Món Việt (<1–3p)', icon: '🍜', uc: 'UC-05 (REQ-01, REQ-02)', desc: 'Giải quyết nỗi đau mất 5 phút nhập Bún bò của PV-U01: Chụp ảnh AI, Mã vạch & Chỉnh khẩu phần 1-chạm.' },
-  plan: { title: 'Kế hoạch Tuần & Ảnh AI', icon: '📅', uc: 'UC-07, UC-12 (FE-4, FE-6)', desc: 'Tự động điều chỉnh thực đơn & lịch tập hằng tuần (ĐTB 4,14/5 cao nhất khảo sát Q10) + AI phân tích ảnh body.' },
-  rag: { title: 'Tư vấn AI RAG Có nguồn', icon: '🤖', uc: 'UC-09, UC-10 (FE-5)', desc: '100% câu trả lời trích dẫn tài liệu Admin duyệt; tự động chặn bài tập rủi ro khi phát hiện đau khớp gối.' },
-  marketplace: { title: 'Sàn Thuê PT Freelancer', icon: '🏋️', uc: 'UC-14 (FE-7, REQ-11)', desc: 'Tìm PT theo huy hiệu Đã xác minh chứng chỉ, đánh giá học viên cũ (4,19/5) và mua gói qua Escrow.' },
-  sessions: { title: 'Lịch tập, Escrow & Chat', icon: '💬', uc: 'UC-15, UC-17 (FE-7, FE-8)', desc: 'Giữ tiền trung gian giải ngân từng buổi hoàn thành, hủy/dời lịch trước >=12h và Chat in-app gắn với plan.' },
-  privacy: { title: 'Quyền Riêng tư (NĐ 356)', icon: '🔒', uc: 'UC-04 (REQ-09)', desc: 'Bật/tắt chia sẻ từng loại dữ liệu với PT, ngắt kết nối 1-chạm, rút quyền <=15 ngày, xóa dữ liệu <=20 ngày.' }
+  auth: { title: 'Đăng nhập / ĐK Học viên', icon: '🔐', uc: 'UC-01, UC-02, UC-03', desc: 'Màn hình xác thực riêng của FitMate User App: Đăng nhập (Email/SĐT, Google/Apple, FaceID), Đăng ký Học viên (>=18t + NĐ 356 + OTP) & Quên mật khẩu.' },
+  dashboard: { title: 'Tổng quan Hôm nay', icon: '🏠', uc: 'UC-05, UC-08, UC-09, UC-16', desc: 'Đồng bộ từ Apple HealthKit / Health Connect (UC-05), uống nước (+250ml – UC-08), tổng quan tiến độ (UC-09) & Nâng cấp FitMate Premium (UC-16).' },
+  onboarding: { title: 'Hồ sơ & Sàng lọc PAR-Q+', icon: '🩺', uc: 'UC-04 (SF-01)', desc: 'Tự tính BMR/TDEE theo Mifflin-St Jeor và sàng lọc chấn thương/bệnh nền PAR-Q+ (UC-04) trước khi sinh kế hoạch tập.' },
+  nutrition: { title: 'Nhật ký Món Việt (<1–3p)', icon: '🍜', uc: 'UC-08 (SF-03)', desc: 'Giải quyết nỗi đau mất 5 phút nhập Bún bò của PV-U01: Chụp ảnh AI, Mã vạch, Chỉnh khẩu phần 1-chạm & Xóa món ăn.' },
+  plan: { title: 'Kế hoạch Tuần & Ảnh AI', icon: '📅', uc: 'UC-09, UC-12 (SF-04, SF-06)', desc: 'Tự động điều chỉnh thực đơn & lịch tập hằng tuần (UC-09) + AI phân tích ảnh hình thể định kỳ (UC-12).' },
+  rag: { title: 'Tư vấn AI RAG Có nguồn', icon: '🤖', uc: 'UC-10, UC-11 (SF-05)', desc: '100% câu trả lời trích dẫn tài liệu Admin duyệt (UC-23); tự động chặn bài tập rủi ro & chuyển tiếp PT duyệt bài thay thế (UC-11).' },
+  marketplace: { title: 'Sàn Thuê PT Freelancer', icon: '🏋️', uc: 'UC-15, UC-16 (SF-07)', desc: 'Tìm PT theo huy hiệu Đã xác minh Mức 2 (UC-22), đặt mua gói tập (UC-15) & thanh toán Escrow qua VietQR/MoMo/VNPay (UC-16).' },
+  sessions: { title: 'Lịch tập, Escrow & Đánh giá', icon: '💬', uc: 'UC-17, 18, 19, 21 (SF-07..09)', desc: 'Đặt/dời lịch >=12h (UC-17), giải ngân từng buổi (UC-18), Đánh giá PT 1–5 sao trong 7 ngày (UC-19), Chat PT & Khiếu nại (UC-21).' },
+  privacy: { title: 'Quyền Riêng tư (NĐ 356)', icon: '🔒', uc: 'UC-06, UC-07 (SF-02)', desc: 'Phân quyền chia sẻ từng mục với PT & ngắt tất cả 1-chạm (UC-06); yêu cầu xóa dữ liệu cá nhân <=20 ngày (UC-07).' }
 };
 
 function renderUserView() {
-  const tab = state.currentUserTab;
+  const isLoggedIn = state.platformAuth.user.loggedIn;
+  const tab = isLoggedIn ? (state.currentUserTab === 'auth' ? 'dashboard' : state.currentUserTab) : 'auth';
   const meta = userFlowMeta[tab] || userFlowMeta.dashboard;
+
+  // Show/hide mobile app header & bottom bar depending on auth state
+  document.getElementById('user-app-topbar')?.classList.toggle('hidden', !isLoggedIn);
+  document.getElementById('user-app-bottomnav')?.classList.toggle('hidden', !isLoggedIn);
 
   // Update mobile top header
   document.getElementById('user-app-header-title').textContent = meta.title;
@@ -806,6 +862,10 @@ function renderUserView() {
 
   // Render inside mobile viewport
   const viewport = document.getElementById('user-mobile-viewport');
+  if (!isLoggedIn) {
+    viewport.innerHTML = renderUserAuthScreen();
+    return;
+  }
   const u = state.userProfile;
   const h = state.healthSync;
   const totals = getTodayNutritionTotals();
@@ -832,7 +892,7 @@ function renderUserView() {
         </button>
       </div>
 
-      <!-- 2. Calorie Ring & Energy Balance Card (FE-3 / UC-06) -->
+      <!-- 2. Calorie Ring & Energy Balance Card (SF-03 / UC-08) -->
       <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Năng lượng (TDEE: ${u.tdee} kcal)</span>
@@ -925,9 +985,9 @@ function renderUserView() {
       <div class="p-3.5 rounded-2xl bg-slate-900 text-white space-y-2 shadow-sm">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-emerald-400">🛡️ Gói PT 1-1 · Ví Giữ tiền Escrow</span>
-          <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-bold">Đã giải ngân ${state.activeEscrowContract.completedSessions}/12 buổi</span>
+          <span class="text-xs px-2 py-0.5 rounded bg-slate-800 text-sky-300 font-bold">Đã giải ngân ${state.activeEscrowContract.completedSessions}/${state.activeEscrowContract.totalSessions} buổi</span>
         </div>
-        <p class="text-xs font-bold">Hôm nay 18:00: Buổi 5 với ${state.activeEscrowContract.ptName}</p>
+        <p class="text-xs font-bold">Hôm nay 18:00: Buổi tiếp theo với ${state.activeEscrowContract.ptName}</p>
         <p class="text-xs text-slate-300">Đang giữ an toàn: <b>${state.activeEscrowContract.heldAmount.toLocaleString('vi-VN')}đ</b></p>
         <div class="flex gap-2 pt-1">
           <button onclick="switchUserTab('sessions')" class="flex-1 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">
@@ -938,12 +998,23 @@ function renderUserView() {
           </button>
         </div>
       </div>
+
+      <!-- 6. FitMate Premium Subscription Card (UC-16 Luồng 1a) -->
+      <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 to-emerald-50 border border-amber-200 shadow-sm flex items-center justify-between gap-2 text-xs">
+        <div>
+          <p class="font-extrabold text-amber-900">⭐ Gói tài khoản: ${u.tier}</p>
+          <p class="text-slate-600 mt-0.5">Mở không giới hạn AI RAG, AI Ảnh món ăn &amp; Body AI</p>
+        </div>
+        <button onclick="openPaymentModal({ type: 'PREMIUM', title: 'Gói FitMate Premium (30 ngày)', amount: 99000 })" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold shrink-0 shadow-sm">
+          💳 Thanh toán 99k
+        </button>
+      </div>
     `;
   } else if (tab === 'onboarding') {
     viewport.innerHTML = `
       <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3.5">
         <div>
-          <span class="text-xs font-bold text-emerald-600 uppercase">UC-01 &amp; UC-02 · FE-1</span>
+          <span class="text-xs font-bold text-emerald-600 uppercase">UC-04 · SF-01</span>
           <h3 class="text-sm font-extrabold text-slate-900">Hồ sơ Cơ thể &amp; Tự tính BMR/TDEE</h3>
         </div>
 
@@ -1069,7 +1140,7 @@ function renderUserView() {
   } else if (tab === 'plan') {
     const dayObj = state.weeklyPlan.days[activePlanDayIdx] || state.weeklyPlan.days[0];
     viewport.innerHTML = `
-      <!-- Auto-adjusted Weekly Plan Banner (UC-07 / REQ-05 - Survey 4.14/5) -->
+      <!-- Auto-adjusted Weekly Plan Banner (UC-09 / REQ-05 - Survey 4.14/5) -->
       <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5 text-xs">
         <div class="flex justify-between items-center">
           <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Tuân thủ ${state.weeklyPlan.complianceRate}%</span>
@@ -1103,7 +1174,7 @@ function renderUserView() {
         </div>
       </div>
 
-      <!-- Body Photo AI Progress Analysis (Release 3.0 - FE-6 / UC-12) -->
+      <!-- Body Photo AI Progress Analysis (Release 3.0 - SF-06 / UC-12) -->
       <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5 text-xs">
         <div class="flex justify-between items-center">
           <span class="font-extrabold text-indigo-700">📸 AI Phân tích Hình thể (FE-6 · R3.0)</span>
@@ -1155,7 +1226,7 @@ function renderUserView() {
             return `
               <div class="p-3 rounded-2xl ${msg.isSafetyAlert ? 'bg-rose-50 border-2 border-rose-300' : 'bg-white border border-slate-200'} mr-4 space-y-2 shadow-sm">
                 <p class="font-extrabold ${msg.isSafetyAlert ? 'text-rose-700' : 'text-emerald-700'}">
-                  ${msg.isSafetyAlert ? '🛑 Cảnh báo An toàn & Chặn Tự tập (UC-10)' : '🤖 FitMate RAG Tư vấn'}
+                  ${msg.isSafetyAlert ? '🛑 Cảnh báo An toàn & Chuyển PT (UC-10 → UC-11)' : '🤖 FitMate RAG Tư vấn'}
                 </p>
                 <p class="text-slate-800 leading-relaxed">${msg.text}</p>
                 <div class="p-2 rounded-lg bg-slate-100 border border-slate-200 font-bold text-slate-700">
@@ -1242,19 +1313,62 @@ function renderUserView() {
               </div>
               <p class="text-slate-500">🕒 ${s.date}</p>
               ${s.status === 'COMPLETED_PAID' ? `
-                <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">✓ Đã hoàn thành &amp; Giải ngân 300k</span>
+                <div class="space-y-1.5">
+                  <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">✓ Đã hoàn thành &amp; Giải ngân ${c.pricePerSession.toLocaleString('vi-VN')}đ (UC-18)</span>
+                  ${s.reviewed ? `
+                    <div class="p-2 rounded-lg bg-amber-50 border border-amber-200 text-amber-900">
+                      ⭐ <b>Bạn đã đánh giá ${s.reviewStars}/5 sao (UC-19):</b> "${s.reviewComment || 'Buổi tập rất chất lượng!'}"
+                    </div>
+                  ` : `
+                    <details class="rounded-lg bg-amber-50/80 border border-amber-200 p-2">
+                      <summary class="font-extrabold text-amber-800 cursor-pointer">⭐ Đánh giá PT sau buổi tập (UC-19 · Hạn 7 ngày)</summary>
+                      <div class="mt-2 space-y-1.5">
+                        <select id="rev-stars-${s.id}" class="w-full px-2 py-1.5 rounded-lg border border-amber-300 bg-white font-bold">
+                          <option value="5">⭐⭐⭐⭐⭐ 5 sao – Rất hài lòng</option>
+                          <option value="4">⭐⭐⭐⭐ 4 sao – Tốt</option>
+                          <option value="3">⭐⭐⭐ 3 sao – Bình thường</option>
+                          <option value="2">⭐⭐ 2 sao – Cần cải thiện</option>
+                          <option value="1">⭐ 1 sao – Không hài lòng</option>
+                        </select>
+                        <input type="text" id="rev-comment-${s.id}" maxlength="500" placeholder="Nhận xét buổi tập (<= 500 ký tự, không bắt buộc)..." value="HLV chỉnh kỹ thuật kỹ, rất sát mục tiêu bảo vệ khớp gối!" class="w-full px-2 py-1.5 rounded-lg border border-amber-300 bg-white" />
+                        <button onclick="actionSubmitPtReview('${s.id}')" class="w-full py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold">
+                          Gửi đánh giá lên Sàn PT (UC-19)
+                        </button>
+                      </div>
+                    </details>
+                  `}
+                </div>
               ` : `
                 <div class="flex gap-1.5 pt-1">
                   <button onclick="actionCompleteEscrowSession('${s.id}')" class="flex-1 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">
-                    ✓ Xác nhận HT (Giải ngân)
+                    ✓ Xác nhận HT (UC-18)
                   </button>
                   <button onclick="actionRescheduleSession('${s.id}')" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold">
-                    Dời lịch (&ge;12h)
+                    Dời lịch &ge;12h (UC-17)
                   </button>
                 </div>
               `}
             </div>
           `).join('')}
+        </div>
+
+        <!-- UC-21: Submit Refund Dispute directly to Admin Web (UC-24) -->
+        <div class="pt-2 border-t border-slate-200 space-y-2">
+          ${c.status === 'DISPUTED_FROZEN' ? `
+            <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-800 font-bold">
+              🧊 Đã đóng băng ${c.heldAmount.toLocaleString('vi-VN')}đ &amp; gửi khiếu nại sang Admin Web (UC-21 → UC-24)!
+            </div>
+          ` : `
+            <details class="rounded-xl bg-rose-50/60 border border-rose-200 p-2.5">
+              <summary class="font-extrabold text-rose-700 cursor-pointer">⚖️ Gửi khiếu nại hoàn tiền Escrow (UC-21)</summary>
+              <div class="mt-2 space-y-2">
+                <textarea id="user-dispute-reason" rows="2" placeholder="Mô tả lý do (VD: PT hủy sát giờ liên tiếp, yêu cầu hoàn các buổi chưa học)..." class="w-full p-2 rounded-lg border border-rose-200 bg-white text-xs">PT dời lịch sát giờ 2 lần liên tiếp, yêu cầu tạm đóng băng và xem xét hoàn tiền các buổi chưa học.</textarea>
+                <button onclick="actionSubmitUserDispute()" class="w-full py-2 rounded-lg bg-rose-600 text-white font-extrabold">
+                  📤 Gửi khiếu nại &amp; Đóng băng ${c.heldAmount.toLocaleString('vi-VN')}đ
+                </button>
+              </div>
+            </details>
+          `}
         </div>
       </div>
 
@@ -1280,7 +1394,7 @@ function renderUserView() {
     viewport.innerHTML = `
       <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3 text-xs">
         <div class="flex justify-between items-center">
-          <span class="font-extrabold text-rose-600">🔒 Phân quyền Chia sẻ với PT (UC-04)</span>
+          <span class="font-extrabold text-rose-600">🔒 Phân quyền Chia sẻ với PT (UC-06)</span>
           <button onclick="actionRevokeAllPtPermissions()" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold">
             Ngắt tất cả
           </button>
@@ -1325,19 +1439,24 @@ function renderUserView() {
 // 2. RENDER PT APP (NATIVE MOBILE APP FOR FREELANCE TRAINERS - BẢNG 5.6)
 // ============================================================================
 const ptFlowMeta = {
-  students: { title: 'Dashboard Học viên', icon: '👥', uc: 'UC-16 (REQ-10)' },
-  schedule: { title: 'Lịch hẹn & Hủy <12h', icon: '📅', uc: 'UC-15 (REQ-12)' },
-  chat: { title: 'Chat & Duyệt AI RAG', icon: '💬', uc: 'UC-11 (FE-8)' },
-  wallet: { title: 'Ví Escrow & Hoa hồng', icon: '💰', uc: 'REQ-14 (12%)' },
-  profile: { title: 'Hồ sơ Chứng chỉ & Gói', icon: '🎓', uc: 'UC-13 (REQ-13)' }
+  auth: { title: 'Đăng nhập / ĐK PT', icon: '🔐', uc: 'UC-01..UC-03' },
+  students: { title: 'Dashboard Học viên', icon: '👥', uc: 'UC-20 (SF-08)' },
+  schedule: { title: 'Lịch hẹn & Hủy <12h', icon: '📅', uc: 'UC-17 (SF-07)' },
+  chat: { title: 'Chat & Duyệt AI RAG', icon: '💬', uc: 'UC-11, UC-20' },
+  wallet: { title: 'Ví Escrow & Hoa hồng', icon: '💰', uc: 'UC-18 (12%)' },
+  profile: { title: 'Nộp Chứng chỉ & Gói', icon: '🎓', uc: 'UC-13, UC-14' }
 };
 
 function renderPtView() {
-  const tab = state.currentPtTab;
+  const isLoggedIn = state.platformAuth.pt.loggedIn;
+  const tab = isLoggedIn ? (state.currentPtTab === 'auth' ? 'students' : state.currentPtTab) : 'auth';
   const p = state.privacySharing;
 
+  document.getElementById('pt-app-topbar')?.classList.toggle('hidden', !isLoggedIn);
+  document.getElementById('pt-app-bottomnav')?.classList.toggle('hidden', !isLoggedIn);
+
   // Update 5 bottom tabs of PT Mobile App
-  Object.keys(ptFlowMeta).forEach(k => {
+  ['students', 'schedule', 'chat', 'wallet', 'profile'].forEach(k => {
     const btn = document.getElementById('pt-bnav-' + k);
     if (!btn) return;
     const isAct = k === tab;
@@ -1371,6 +1490,10 @@ function renderPtView() {
   state.ptStudents[0].lockedPermissions = minhAnhLocked;
 
   const viewport = document.getElementById('pt-mobile-viewport');
+  if (!isLoggedIn) {
+    viewport.innerHTML = renderPtAuthScreen();
+    return;
+  }
 
   if (tab === 'students') {
     viewport.innerHTML = `
@@ -1435,7 +1558,7 @@ function renderPtView() {
   } else if (tab === 'schedule') {
     viewport.innerHTML = `
       <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3 text-xs">
-        <span class="font-extrabold text-sky-700 uppercase">UC-15 · Lịch dạy Hôm nay &amp; Quy tắc Hủy &lt;12h</span>
+        <span class="font-extrabold text-sky-700 uppercase">UC-17 · Lịch dạy Hôm nay &amp; Quy tắc Hủy &lt;12h</span>
 
         <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
           <div class="flex justify-between font-bold text-emerald-950">
@@ -1504,17 +1627,46 @@ function renderPtView() {
       </div>
     `;
   } else if (tab === 'profile') {
+    const myPt = state.ptList[0];
     viewport.innerHTML = `
-      <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3 text-xs">
-        <span class="font-extrabold text-sky-700 uppercase">UC-13 · Hồ sơ Chứng chỉ &amp; Gói tập 1-1</span>
-        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
-          <p class="font-bold text-emerald-900">Trạng thái: Mức 2 – Đã xác minh Chứng chỉ ✓</p>
-          <p class="text-slate-600">Chứng chỉ đã duyệt: NASM-CPT Quốc tế, Dinh dưỡng Thể thao VBF.</p>
+      <!-- UC-13: Submit Level-2 Certificate to Admin Web (UC-16) -->
+      <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5 text-xs">
+        <span class="font-extrabold text-sky-700 uppercase">UC-13 · Đăng ký Hồ sơ &amp; Nộp Chứng chỉ Mức 2</span>
+        <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 space-y-1">
+          <p class="font-bold text-emerald-900">Trạng thái hiện tại: Mức 2 – Đã xác minh Chứng chỉ ✓</p>
+          <p class="text-slate-600">Chứng chỉ đã duyệt: ${myPt.certificates.join(', ')}.</p>
         </div>
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-          <p class="font-bold text-slate-900">Gói đang mở bán: Kèm 1-1 Giảm mỡ &amp; Phục hồi (12 buổi)</p>
-          <p class="text-emerald-700 font-bold">Giá: 3.600.000đ (300.000đ / buổi · Giải ngân từng buổi)</p>
+        <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200 space-y-2">
+          <p class="font-bold text-sky-900">📤 Nộp bổ sung Chứng chỉ mới (Gửi sang Admin UC-22):</p>
+          <input type="text" id="pt-cert-name-inp" value="Chứng chỉ CSCS – NSCA Strength & Conditioning 2026" class="w-full px-2.5 py-1.5 rounded-lg border border-sky-300 bg-white font-semibold" />
+          <input type="text" id="pt-cert-holder-inp" placeholder="Hoặc tên PT mới nộp hồ sơ (VD: HLV Lê Quốc Anh)" value="HLV Lê Quốc Anh (Mới nộp Mức 2)" class="w-full px-2.5 py-1.5 rounded-lg border border-sky-300 bg-white" />
+          <button onclick="actionPtSubmitCertificate()" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold">
+            📤 Nộp hồ sơ chứng chỉ chờ Admin duyệt (UC-13 → UC-22)
+          </button>
         </div>
+      </div>
+
+      <!-- UC-14: Publish New 1-1 Training Package to User Marketplace (UC-15) -->
+      <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5 text-xs">
+        <span class="font-extrabold text-emerald-700 uppercase">UC-14 · Phát hành Gói Huấn luyện 1-1</span>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <p class="font-bold text-slate-900">Đang mở bán: Gói ${myPt.packageSessions} buổi (${myPt.pricePerSession.toLocaleString('vi-VN')}đ/buổi)</p>
+          <p class="text-emerald-700 font-bold">Tổng gói: ${myPt.packageTotal.toLocaleString('vi-VN')}đ · Giải ngân Escrow từng buổi</p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="font-bold text-slate-600 block mb-1">Số buổi tập</label>
+            <input type="number" id="pt-pkg-sessions" value="16" min="1" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-600 block mb-1">Đơn giá (VNĐ/buổi)</label>
+            <input type="number" id="pt-pkg-price" value="280000" step="10000" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold" />
+          </div>
+        </div>
+        <input type="text" id="pt-pkg-bio" value="Gói 16 buổi Siết mỡ & Phục hồi Tư thế Văn phòng (Cập nhật trực tiếp từ PT App)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300" />
+        <button onclick="actionPtPublishPackage()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold">
+          ➕ Đăng bán gói tập lên Sàn User App (UC-14)
+        </button>
       </div>
     `;
   }
@@ -1524,6 +1676,24 @@ function renderPtView() {
 // 3. RENDER ADMIN WEB (RESPONSIVE DESKTOP & MOBILE WEB PORTAL - BẢNG 5.6)
 // ============================================================================
 function renderAdminView() {
+  const isLoggedIn = state.platformAuth.admin.loggedIn;
+  const authPortal = document.getElementById('admin-auth-portal');
+  const dashGrid = document.getElementById('admin-dashboard-grid');
+
+  if (!isLoggedIn) {
+    dashGrid?.classList.add('hidden');
+    if (authPortal) {
+      authPortal.classList.remove('hidden');
+      authPortal.innerHTML = renderAdminAuthPortal();
+    }
+    return;
+  }
+
+  authPortal?.classList.add('hidden');
+  dashGrid?.classList.remove('hidden');
+  const nameEl = document.getElementById('admin-active-name');
+  if (nameEl) nameEl.textContent = state.platformAuth.admin.displayName;
+
   const adminTabs = [
     { id: 'rag_kb', icon: '📚', label: 'Kho Tài liệu RAG (BO-4)', badge: state.ragDocuments.length },
     { id: 'pt_verify', icon: '🎓', label: 'Duyệt Chứng chỉ PT (XĐ7)', badge: state.ptList.filter(p => p.verifiedStatus !== 'VERIFIED').length },
@@ -1571,7 +1741,7 @@ function renderAdminView() {
       <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-3">
           <div>
-            <span class="text-xs font-bold uppercase text-indigo-600">UC-18 · FE-9 · REQ-03, REQ-15 (Quản trị Kho Tài liệu Chuyên môn RAG)</span>
+            <span class="text-xs font-bold uppercase text-indigo-600">UC-23 · SF-09 · REQ-03, REQ-15 (Phê duyệt Kho Tài liệu Chuyên môn RAG)</span>
             <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">Danh sách Tài liệu Dinh dưỡng &amp; Y học Thể thao</h3>
           </div>
           <button onclick="actionAdminAddRagDoc()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 shrink-0">
@@ -1620,9 +1790,9 @@ function renderAdminView() {
   } else if (state.currentAdminTab === 'pt_verify') {
     box.innerHTML = `
       <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-        <span class="text-xs font-bold uppercase text-indigo-600">UC-13 &amp; UC-18 · REQ-13 · Cơ chế Duyệt PT 2 Mức (Giải quyết Xung đột XĐ7)</span>
+        <span class="text-xs font-bold uppercase text-indigo-600">UC-22 (Tách từ UC-13) · SF-09 · REQ-13 · Duyệt Chứng chỉ Năng lực Mức 2 cho PT (Giải quyết XĐ7)</span>
         <h3 class="text-lg font-extrabold text-slate-900">🎓 Kiểm duyệt Chứng chỉ Huấn luyện viên Freelancer</h3>
-        <p class="text-xs text-slate-500">Khi Admin bấm duyệt cấp huy hiệu ở đây, trên <b>User Mobile App</b> (Tab Thuê PT), hồ sơ của HLV Đặng Tuấn Kiệt sẽ lập tức lên nhãn xanh <b>"✓ Đã xác minh CC"</b>.</p>
+        <p class="text-xs text-slate-500">Admin đối chiếu chứng chỉ NASM/ACE/VBF do PT nộp từ <b>UC-13</b>. Khi bấm cấp huy hiệu Mức 2 ở đây, trên <b>User Mobile App</b> (Tab Thuê PT) hồ sơ sẽ lập tức lên nhãn xanh <b>"✓ Đã xác minh CC"</b> và mở quyền đăng bán gói (UC-14).</p>
 
         <div class="space-y-3">
           ${state.ptList.map(pt => `
@@ -1630,14 +1800,18 @@ function renderAdminView() {
               <div>
                 <p class="font-bold text-slate-900">${pt.name} (${pt.location} · ${pt.expYears} năm KN)</p>
                 <p class="text-xs text-slate-600 mt-0.5">Chứng chỉ đính kèm: <b>${pt.certificates.join(', ')}</b></p>
+                ${pt.adminNote ? `<p class="text-xs text-rose-600 font-semibold mt-0.5">📌 Ghi chú Admin: ${pt.adminNote}</p>` : ''}
               </div>
-              <div class="flex items-center gap-2 shrink-0">
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <span class="px-2.5 py-1 rounded-full text-xs font-bold ${pt.verifiedStatus === 'VERIFIED' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
-                  ${pt.verifiedStatus === 'VERIFIED' ? 'Mức 2: Đã xác minh ✓' : 'Mức 1: Chưa xác minh'}
+                  ${pt.verifiedStatus === 'VERIFIED' ? 'Mức 2: Đã xác minh ✓' : 'Mức 1: Chờ Admin duyệt'}
                 </span>
                 ${pt.verifiedStatus !== 'VERIFIED' ? `
                   <button onclick="actionAdminVerifyPt('${pt.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">
-                    ✓ Cấp Huy hiệu Xác minh
+                    ✓ Cấp Huy hiệu Mức 2 (UC-16)
+                  </button>
+                  <button onclick="actionAdminRequestPtInfo('${pt.id}')" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold hover:bg-amber-600">
+                    Yêu cầu bổ sung
                   </button>
                 ` : ''}
               </div>
@@ -1649,7 +1823,7 @@ function renderAdminView() {
   } else if (state.currentAdminTab === 'disputes') {
     box.innerHTML = `
       <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-        <span class="text-xs font-bold uppercase text-rose-600">UC-17 &amp; UC-18 · REQ-12, REQ-15 · Trọng tài Tranh chấp Giữ tiền Trung gian (Escrow)</span>
+        <span class="text-xs font-bold uppercase text-rose-600">UC-21 &amp; UC-24 · SF-09 · REQ-12, REQ-15 · Trọng tài Tranh chấp Giữ tiền Trung gian (Escrow)</span>
         <h3 class="text-lg font-extrabold text-slate-900">⚖️ Xử lý Khiếu nại Khóa tập &amp; Giám sát An toàn Chatbot</h3>
 
         <div class="space-y-3">
@@ -1658,16 +1832,21 @@ function renderAdminView() {
               <div class="flex flex-wrap justify-between items-center gap-2">
                 <span class="font-bold text-rose-700">Mã khiếu nại: ${d.id} · Ngày tạo: ${d.createdAt}</span>
                 <span class="px-2.5 py-1 rounded-full text-xs font-bold ${d.status === 'OPEN' ? 'bg-rose-100 text-rose-700' : 'bg-emerald-100 text-emerald-700'}">
-                  ${d.status === 'OPEN' ? 'Đang đóng băng ' + d.heldAmount.toLocaleString('vi-VN') + 'đ' : '✓ Đã hoàn tiền 2.100.000đ cho Học viên'}
+                  ${d.status === 'OPEN' ? 'Đang đóng băng ' + d.heldAmount.toLocaleString('vi-VN') + 'đ' : d.status === 'REFUNDED_TO_STUDENT' ? '✓ Đã hoàn tiền ' + d.heldAmount.toLocaleString('vi-VN') + 'đ cho Học viên' : '✓ Đã giải ngân cho PT'}
                 </span>
               </div>
               <p class="font-bold text-slate-900">${d.studentName} ↔ ${d.ptName} (${d.packageInfo})</p>
               <p class="text-slate-700"><b>Lý do:</b> ${d.reason}</p>
               <p class="text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200">🔍 <b>Bằng chứng Log hệ thống:</b> ${d.evidence}</p>
               ${d.status === 'OPEN' ? `
-                <button onclick="actionAdminResolveDispute('${d.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">
-                  ✓ Phê duyệt Hoàn tiền 2.100.000đ (7 buổi chưa học) cho Học viên
-                </button>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="actionAdminResolveDispute('${d.id}', 'REFUND')" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">
+                    ✓ Phê duyệt Hoàn tiền ${d.heldAmount.toLocaleString('vi-VN')}đ cho Học viên
+                  </button>
+                  <button onclick="actionAdminResolveDispute('${d.id}', 'RELEASE_PT')" class="px-4 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-900">
+                    Bác khiếu nại &amp; Giải ngân cho PT
+                  </button>
+                </div>
               ` : ''}
             </div>
           `).join('')}
@@ -1774,7 +1953,7 @@ function actionTriggerWeeklyRecalculation() {
   state.weeklyPlan.version = 'Tuần 5 (v5.0 – Vừa tự động điều chỉnh theo tuân thủ 94%)';
   state.weeklyPlan.complianceRate = 94;
   state.weeklyPlan.adjustmentReason = 'Dựa trên dữ liệu tuần qua, AI điều chỉnh mục tiêu nạp 1.420 kcal/ngày và tăng 5% mức tạ bài Hip Thrust.';
-  showToast('🔄 Đã tự động tính lại Kế hoạch Tuần 5 (UC-07)!', 'success');
+  showToast('🔄 Đã tự động tính lại Kế hoạch Tuần 5 (UC-09)!', 'success');
   renderUserView();
 }
 
@@ -1834,8 +2013,22 @@ function actionSendCustomRag() {
 }
 
 function actionBookPtPackage(ptId) {
-  switchUserTab('sessions');
-  showToast('Đang mở Hợp đồng Giữ tiền Trung gian (Escrow) & Lịch hẹn!', 'info');
+  const pt = state.ptList.find(p => p.id === ptId);
+  if (!pt) return;
+  if (pt.id === state.activeEscrowContract.ptId && state.activeEscrowContract.status === 'ACTIVE_ESCROW') {
+    switchUserTab('sessions');
+    showToast('Đang mở Hợp đồng Giữ tiền Trung gian (Escrow) & Lịch hẹn!', 'info');
+    return;
+  }
+  openPaymentModal({
+    type: 'PT_ESCROW',
+    ptId: pt.id,
+    ptName: pt.name,
+    sessions: pt.packageSessions,
+    pricePerSession: pt.pricePerSession,
+    title: `Gói Kèm 1-1 (${pt.packageSessions} buổi) – ${pt.name}`,
+    amount: pt.packageTotal
+  });
 }
 
 function actionCompleteEscrowSession(sessionId) {
@@ -1888,7 +2081,7 @@ function actionRevokeAllPtPermissions() {
   state.privacySharing.shareSleepAndHr = false;
   state.privacySharing.shareBodyPhotos = false;
   state.privacySharing.shareGpsLocation = false;
-  showToast('⚡ Đã ngắt toàn bộ quyền xem dữ liệu của PT (UC-04)!', 'danger');
+  showToast('⚡ Đã ngắt toàn bộ quyền xem dữ liệu của PT (UC-06)!', 'danger');
   renderAll();
 }
 
@@ -1936,16 +2129,849 @@ function actionAdminVerifyPt(ptId) {
   const pt = state.ptList.find(p => p.id === ptId);
   if (!pt) return;
   pt.verifiedStatus = 'VERIFIED';
-  showToast(`✓ Đã cấp Huy hiệu Xác minh Mức 2 cho ${pt.name}!`, 'success');
+  pt.adminNote = null;
+  showToast(`✓ Đã cấp Huy hiệu Xác minh Mức 2 (UC-16) cho ${pt.name}! Đồng bộ ngay sang User App.`, 'success');
   renderAll();
 }
 
-function actionAdminResolveDispute(disputeId) {
+function actionAdminRequestPtInfo(ptId) {
+  const pt = state.ptList.find(p => p.id === ptId);
+  if (!pt) return;
+  pt.verifiedStatus = 'UNVERIFIED_FAST';
+  pt.adminNote = 'Ảnh chứng chỉ chưa rõ mã số xác thực – Đã yêu cầu PT chụp bổ sung tại UC-13.';
+  showToast(`Đã gửi yêu cầu bổ sung hồ sơ (UC-22 Luồng 3a) cho ${pt.name}!`, 'warning');
+  renderAll();
+}
+
+function actionAdminResolveDispute(disputeId, decision = 'REFUND') {
   const d = state.adminDisputes.find(item => item.id === disputeId);
   if (!d) return;
-  d.status = 'REFUNDED_TO_STUDENT';
-  showToast(`✓ Đã hoàn tiền 2.100.000đ từ Escrow về cho học viên ${d.studentName}!`, 'success');
-  renderAdminView();
+  if (decision === 'REFUND') {
+    d.status = 'REFUNDED_TO_STUDENT';
+    if (d.contractId && d.contractId === state.activeEscrowContract.contractId) {
+      state.activeEscrowContract.status = 'REFUNDED';
+      state.activeEscrowContract.heldAmount = 0;
+    }
+    showToast(`✓ Đã hoàn tiền ${d.heldAmount.toLocaleString('vi-VN')}đ từ Escrow về cho học viên ${d.studentName} (UC-24)!`, 'success');
+  } else {
+    d.status = 'RELEASED_TO_PT';
+    if (d.contractId && d.contractId === state.activeEscrowContract.contractId) {
+      state.activeEscrowContract.status = 'ACTIVE_ESCROW';
+    }
+    showToast(`✓ Đã bác khiếu nại & mở khóa giải ngân cho ${d.ptName} (UC-24)!`, 'info');
+  }
+  renderAll();
+}
+
+// ============================================================================
+// NEW INTERACTIVE FLOWS FOR 24-UC FULL COVERAGE (UC-01..03, UC-13, UC-14, UC-16, UC-19, UC-21, UC-22)
+// ============================================================================
+function actionSubmitUserDispute() {
+  const c = state.activeEscrowContract;
+  const inp = document.getElementById('user-dispute-reason');
+  const reason = (inp ? inp.value : '').trim() || 'Học viên yêu cầu đối soát và hoàn tiền các buổi chưa học.';
+  c.status = 'DISPUTED_FROZEN';
+  const newId = 'DSP-' + (105 + state.adminDisputes.length);
+  state.adminDisputes.unshift({
+    id: newId,
+    contractId: c.contractId,
+    createdAt: '11/11/2026 (Vừa gửi)',
+    studentName: c.studentName,
+    ptName: c.ptName,
+    packageInfo: `${c.packageName} · Đã tập ${c.completedSessions}/${c.totalSessions} buổi, đang đóng băng ${c.heldAmount.toLocaleString('vi-VN')}đ`,
+    reason,
+    evidence: `Hợp đồng ${c.contractId} đã tự động đóng băng quỹ Escrow và đính kèm lịch sử điểm danh/chat In-App.`,
+    heldAmount: c.heldAmount,
+    status: 'OPEN'
+  });
+  showToast(`⚖️ Đã gửi khiếu nại ${newId} (UC-21) & đóng băng ${c.heldAmount.toLocaleString('vi-VN')}đ! Hãy mở Admin Web → Tab Khiếu nại để phân xử.`, 'danger');
+  renderAll();
+}
+
+function actionPtSubmitCertificate() {
+  const certName = (document.getElementById('pt-cert-name-inp')?.value || '').trim();
+  const holderName = (document.getElementById('pt-cert-holder-inp')?.value || '').trim();
+  if (!certName) {
+    showToast('Vui lòng nhập tên chứng chỉ cần nộp!', 'warning');
+    return;
+  }
+  const newPtId = 'PT-0' + (state.ptList.length + 1);
+  state.ptList.push({
+    id: newPtId,
+    name: holderName || 'HLV Lê Quốc Anh (Hồ sơ mới)',
+    age: 26,
+    location: 'Hai Bà Trưng & Online (Hà Nội)',
+    expYears: 3,
+    verifiedStatus: 'UNVERIFIED_FAST',
+    certificates: [certName + ' (Chờ Admin duyệt Mức 2)'],
+    specialties: ['Tăng cơ & Sức mạnh', 'Dinh dưỡng món Việt'],
+    rating: 4.8,
+    reviewCount: 5,
+    pricePerSession: 260000,
+    packageSessions: 10,
+    packageTotal: 2600000,
+    commissionRate: 12,
+    bio: 'Hồ sơ vừa nộp chứng chỉ năng lực từ PT App (UC-13), đang chờ Admin Web thẩm định Mức 2 (UC-16).',
+    reviews: []
+  });
+  showToast(`📤 Đã nộp chứng chỉ "${certName}" (UC-13)! Mở Admin Web → Duyệt Chứng chỉ PT (UC-16) để kiểm duyệt ngay.`, 'info');
+  renderAll();
+}
+
+function actionPtPublishPackage() {
+  const sessions = Math.max(1, parseInt(document.getElementById('pt-pkg-sessions')?.value, 10) || 12);
+  const price = Math.max(50000, parseInt(document.getElementById('pt-pkg-price')?.value, 10) || 280000);
+  const bio = (document.getElementById('pt-pkg-bio')?.value || '').trim();
+  const myPt = state.ptList[0];
+  myPt.packageSessions = sessions;
+  myPt.pricePerSession = price;
+  myPt.packageTotal = sessions * price;
+  if (bio) myPt.bio = bio;
+  showToast(`➕ Đã phát hành gói ${sessions} buổi (${myPt.packageTotal.toLocaleString('vi-VN')}đ) lên Sàn PT của User App (UC-14)!`, 'success');
+  renderAll();
+}
+
+// ============================================================================
+// 3 DEDICATED PER-PLATFORM AUTH SCREENS (USER APP | PT APP | ADMIN WEB)
+// UC-01 Đăng ký/Kích hoạt · UC-02 Đăng nhập (RBAC/2FA) · UC-03 Quên mật khẩu
+// ============================================================================
+function actionLogoutPlatform(role) {
+  const a = state.platformAuth[role];
+  a.loggedIn = false;
+  a.mode = 'login';
+  a.need2fa = false;
+  a.regStep = 1;
+  a.forgotStep = 1;
+  if (role === 'user') state.currentUserTab = 'auth';
+  if (role === 'pt') state.currentPtTab = 'auth';
+  showToast(`Đã đăng xuất phân hệ ${role.toUpperCase()} – hủy Refresh Token thiết bị hiện tại (UC-02)!`, 'info');
+  renderAll();
+}
+
+function setPlatformAuthMode(role, mode) {
+  const a = state.platformAuth[role];
+  a.mode = mode;
+  a.need2fa = false;
+  a.regStep = 1;
+  a.forgotStep = 1;
+  renderAll();
+}
+
+function actionDemoQuickEnter(role) {
+  state.platformAuth[role].loggedIn = true;
+  state.platformAuth[role].failedAttempts = 0;
+  if (role === 'user') state.currentUserTab = 'dashboard';
+  if (role === 'pt') state.currentPtTab = 'students';
+  showToast(`⚡ Đã vào nhanh chế độ Demo của ${role.toUpperCase()}!`, 'success');
+  renderAll();
+}
+
+// --- 1. USER MOBILE APP AUTH SCREEN (EMERALD NATIVE MOBILE UI) ---
+function renderUserAuthScreen() {
+  const a = state.platformAuth.user;
+  return `
+    <div class="space-y-4 text-xs pb-4">
+      <!-- Native Mobile Brand Hero -->
+      <div class="p-5 rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-500 to-teal-600 text-white shadow-md space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="w-11 h-11 rounded-2xl bg-white text-emerald-700 font-black text-lg flex items-center justify-center shadow">FM</div>
+          <span class="px-2.5 py-1 rounded-full bg-white/20 text-white font-bold">User App · Học viên</span>
+        </div>
+        <h2 class="text-lg font-black tracking-tight">FitMate – Khỏe Cùng Bạn</h2>
+        <p class="text-emerald-50 leading-relaxed">Đồng bộ Apple Watch/Health Connect, ghi món Việt &lt; 60 giây &amp; hỏi AI RAG trích nguồn 100%.</p>
+      </div>
+
+      ${a.mode === 'login' ? `
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div>
+            <span class="font-bold text-emerald-600 uppercase">UC-02 · Đăng nhập Học viên</span>
+            <h3 class="text-base font-extrabold text-slate-900">Chào mừng bạn quay lại!</h3>
+          </div>
+          <div>
+            <label class="font-bold text-slate-600 block mb-1">Email hoặc Số điện thoại</label>
+            <input type="text" id="u-login-email" value="${a.email}" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-600 block mb-1">Mật khẩu <span class="font-normal text-slate-400">(Demo: FitMate2026)</span></label>
+            <input type="password" id="u-login-pass" value="FitMate2026" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold" />
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500">Sai mật khẩu: <b>${a.failedAttempts}/5</b></span>
+            <button onclick="setPlatformAuthMode('user','forgot')" class="text-emerald-700 font-bold hover:underline">Quên mật khẩu?</button>
+          </div>
+          <button onclick="actionPlatformLogin('user')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-sm">
+            Đăng nhập vào User App
+          </button>
+
+          <div class="relative flex items-center py-1">
+            <div class="flex-grow border-t border-slate-200"></div>
+            <span class="px-2 text-slate-400">hoặc đăng nhập nhanh</span>
+            <div class="flex-grow border-t border-slate-200"></div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="actionPlatformOAuth('user','Google / Apple')" class="py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-300 font-bold text-slate-700">
+              🌐 Google / Apple
+            </button>
+            <button onclick="actionPlatformOAuth('user','FaceID / Vân tay')" class="py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-300 font-bold text-slate-700">
+              👆 FaceID / Vân tay
+            </button>
+          </div>
+
+          <p class="text-center text-slate-600 pt-1">
+            Chưa có tài khoản Học viên?
+            <button onclick="setPlatformAuthMode('user','register')" class="text-emerald-700 font-extrabold hover:underline">Đăng ký ngay (UC-01)</button>
+          </p>
+        </div>
+      ` : a.mode === 'register' ? `
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-bold text-emerald-600 uppercase">UC-01 · Đăng ký Học viên mới</span>
+              <h3 class="text-base font-extrabold text-slate-900">Tạo tài khoản FitMate</h3>
+            </div>
+            <button onclick="setPlatformAuthMode('user','login')" class="text-slate-500 font-bold hover:underline">← Đăng nhập</button>
+          </div>
+          ${a.regStep === 1 ? `
+            <div>
+              <label class="font-bold text-slate-600 block mb-1">Họ và tên</label>
+              <input type="text" id="u-reg-name" value="Nguyễn Minh Khôi" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold text-slate-600 block mb-1">Năm sinh (&ge; 18t)</label>
+                <input type="number" id="u-reg-birth" value="2004" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-600 block mb-1">Email / SĐT</label>
+                <input type="text" id="u-reg-email" value="khoi.nm@uet.vnu.edu.vn" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" />
+              </div>
+            </div>
+            <div>
+              <label class="font-bold text-slate-600 block mb-1">Mật khẩu (BR-16: &ge;8 ký tự, Hoa, thường, số)</label>
+              <input type="password" id="u-reg-pass" value="FitMate2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" />
+            </div>
+            <label class="flex items-start gap-2 p-2.5 rounded-xl bg-rose-50 border border-rose-200 cursor-pointer">
+              <input type="checkbox" id="u-reg-consent" class="mt-0.5 w-4 h-4 accent-emerald-600 shrink-0" />
+              <span class="text-rose-900">Tôi đồng ý <b>Chính sách Bảo vệ Dữ liệu Cá nhân (NĐ 356/2025)</b> và hiểu FitMate không phải thiết bị y tế (OR-LEG-06). <i>(Không tích sẵn mặc định)</i></span>
+            </label>
+            <button onclick="actionPlatformRegisterStep1('user')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow-sm">
+              Tiếp tục &amp; Nhận mã OTP 6 số
+            </button>
+          ` : `
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 space-y-2">
+              <p class="font-extrabold text-emerald-900">📩 Xác thực OTP 6 chữ số (Hiệu lực 5 phút)</p>
+              <p class="text-emerald-800">Nhập mã OTP gửi tới <b>${a.pendingReg?.email}</b> (Demo: <code>123456</code>):</p>
+              <input type="text" id="u-reg-otp" value="123456" maxlength="6" class="w-full px-3 py-2 rounded-xl border border-emerald-400 font-black tracking-widest text-center bg-white text-base" />
+            </div>
+            <button onclick="actionPlatformRegisterStep2('user')" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold">
+              ✓ Xác nhận OTP → Sang thiết lập PAR-Q+ (UC-04)
+            </button>
+          `}
+        </div>
+      ` : `
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-bold text-amber-600 uppercase">UC-03 · Quên mật khẩu</span>
+              <h3 class="text-base font-extrabold text-slate-900">Khôi phục tài khoản Học viên</h3>
+            </div>
+            <button onclick="setPlatformAuthMode('user','login')" class="text-slate-500 font-bold hover:underline">← Quay lại</button>
+          </div>
+          ${a.forgotStep === 1 ? `
+            <p class="text-slate-600">Nhập Email/SĐT đã đăng ký. Hệ thống luôn hiển thị thông báo trung lập để chống dò quét tài khoản.</p>
+            <input type="text" id="u-forgot-email" value="${a.email}" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold" />
+            <button onclick="actionPlatformForgotStep1('user')" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold">
+              Gửi mã OTP khôi phục (5 phút)
+            </button>
+          ` : `
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-semibold">
+              Nếu thông tin tồn tại, mã OTP 6 số đã được gửi (Demo: <code>123456</code> · Tối đa 5 lần/giờ).
+            </div>
+            <input type="text" id="u-forgot-otp" value="123456" maxlength="6" placeholder="Nhập OTP 6 số" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-black tracking-widest text-center" />
+            <input type="password" id="u-forgot-pass" value="FitMateNew2026" placeholder="Mật khẩu mới (>=8 ký tự, khác MK cũ)" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" />
+            <button onclick="actionPlatformForgotStep2('user')" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-extrabold">
+              ✓ Lưu mật khẩu mới &amp; Đăng xuất mọi thiết bị cũ
+            </button>
+          `}
+        </div>
+      `}
+
+      <button onclick="actionDemoQuickEnter('user')" class="w-full py-2 rounded-xl bg-slate-200/80 hover:bg-slate-200 text-slate-700 font-bold">
+        ⚡ Vào nhanh Dashboard User App (Bỏ qua đăng nhập khi Demo)
+      </button>
+    </div>
+  `;
+}
+
+// --- 2. PT MOBILE APP AUTH SCREEN (DARK SKY / PARTNER THEME) ---
+function renderPtAuthScreen() {
+  const a = state.platformAuth.pt;
+  return `
+    <div class="space-y-4 text-xs pb-4">
+      <!-- PT Partner Brand Hero -->
+      <div class="p-5 rounded-3xl bg-gradient-to-br from-sky-900 via-sky-800 to-slate-900 text-white shadow-md space-y-2">
+        <div class="flex items-center justify-between">
+          <div class="px-2.5 py-1.5 rounded-xl bg-sky-500 text-white font-black text-sm shadow">FM PT</div>
+          <span class="px-2.5 py-1 rounded-full bg-sky-400/20 text-sky-200 font-bold border border-sky-400/30">PT App · Đối tác HLV</span>
+        </div>
+        <h2 class="text-lg font-black tracking-tight">FitMate Partner – Dành cho HLV</h2>
+        <p class="text-sky-100 leading-relaxed">Theo dõi tuân thủ học viên 1 chạm, giải ngân Escrow tự động theo buổi &amp; hoa hồng minh bạch 12%.</p>
+      </div>
+
+      ${a.mode === 'login' ? `
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div>
+            <span class="font-bold text-sky-600 uppercase">UC-02 · Đăng nhập Huấn luyện viên</span>
+            <h3 class="text-base font-extrabold text-slate-900">Đăng nhập tài khoản PT</h3>
+          </div>
+          <div>
+            <label class="font-bold text-slate-600 block mb-1">Email / SĐT đối tác PT</label>
+            <input type="text" id="pt-login-email" value="${a.email}" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-600 block mb-1">Mật khẩu <span class="font-normal text-slate-400">(Demo: FitMate2026)</span></label>
+            <input type="password" id="pt-login-pass" value="FitMate2026" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold" />
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-slate-500">Sai mật khẩu: <b>${a.failedAttempts}/5</b></span>
+            <button onclick="setPlatformAuthMode('pt','forgot')" class="text-sky-700 font-bold hover:underline">Quên mật khẩu?</button>
+          </div>
+          <button onclick="actionPlatformLogin('pt')" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold shadow-sm">
+            Đăng nhập vào PT App
+          </button>
+          <button onclick="actionPlatformOAuth('pt','FaceID / Google')" class="w-full py-2 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-300 font-bold text-slate-700">
+            👆 Đăng nhập nhanh bằng Sinh trắc học / Google
+          </button>
+          <p class="text-center text-slate-600 pt-1">
+            Bạn là PT tự do muốn tham gia sàn?
+            <button onclick="setPlatformAuthMode('pt','register')" class="text-sky-700 font-extrabold hover:underline">Đăng ký PT Đối tác (UC-01)</button>
+          </p>
+        </div>
+      ` : a.mode === 'register' ? `
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-bold text-sky-600 uppercase">UC-01 · Đăng ký Đối tác PT (Mức 1)</span>
+              <h3 class="text-base font-extrabold text-slate-900">Trở thành HLV FitMate</h3>
+            </div>
+            <button onclick="setPlatformAuthMode('pt','login')" class="text-slate-500 font-bold hover:underline">← Đăng nhập</button>
+          </div>
+          ${a.regStep === 1 ? `
+            <div>
+              <label class="font-bold text-slate-600 block mb-1">Họ và tên Huấn luyện viên</label>
+              <input type="text" id="pt-reg-name" value="HLV Phạm Minh Quân" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold text-slate-600 block mb-1">Năm sinh (&ge; 18t)</label>
+                <input type="number" id="pt-reg-birth" value="1998" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+              </div>
+              <div>
+                <label class="font-bold text-slate-600 block mb-1">Kinh nghiệm (năm)</label>
+                <input type="number" id="pt-reg-exp" value="4" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold" />
+              </div>
+            </div>
+            <div>
+              <label class="font-bold text-slate-600 block mb-1">Email / SĐT liên hệ</label>
+              <input type="text" id="pt-reg-email" value="quan.pt@fitmate.vn" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-600 block mb-1">Mật khẩu (BR-16: &ge;8 ký tự, Hoa, thường, số)</label>
+              <input type="password" id="pt-reg-pass" value="FitMate2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" />
+            </div>
+            <label class="flex items-start gap-2 p-2.5 rounded-xl bg-sky-50 border border-sky-200 cursor-pointer">
+              <input type="checkbox" id="pt-reg-consent" class="mt-0.5 w-4 h-4 accent-sky-600 shrink-0" />
+              <span class="text-sky-950">Tôi đồng ý <b>Chính sách Bảo vệ Dữ liệu NĐ 356/2025</b> &amp; <b>Cơ chế hoa hồng 12% / duyệt chứng chỉ Mức 2 (BR-10, BR-12)</b>.</span>
+            </label>
+            <button onclick="actionPlatformRegisterStep1('pt')" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold shadow-sm">
+              Gửi mã OTP 6 số xác thực
+            </button>
+          ` : `
+            <div class="p-3 rounded-xl bg-sky-50 border border-sky-300 space-y-2">
+              <p class="font-extrabold text-sky-900">📩 Xác thực OTP Đối tác PT (Hiệu lực 5 phút)</p>
+              <p class="text-sky-800">Nhập mã OTP demo <code>123456</code> để kích hoạt tài khoản Mức 1 và chuyển sang bước nộp chứng chỉ (UC-13):</p>
+              <input type="text" id="pt-reg-otp" value="123456" maxlength="6" class="w-full px-3 py-2 rounded-xl border border-sky-400 font-black tracking-widest text-center bg-white text-base" />
+            </div>
+            <button onclick="actionPlatformRegisterStep2('pt')" class="w-full py-2.5 rounded-xl bg-sky-600 text-white font-extrabold">
+              ✓ Kích hoạt &amp; Nộp chứng chỉ Mức 2 (UC-13)
+            </button>
+          `}
+        </div>
+      ` : `
+        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-bold text-amber-600 uppercase">UC-03 · Quên mật khẩu PT</span>
+              <h3 class="text-base font-extrabold text-slate-900">Khôi phục tài khoản HLV</h3>
+            </div>
+            <button onclick="setPlatformAuthMode('pt','login')" class="text-slate-500 font-bold hover:underline">← Quay lại</button>
+          </div>
+          ${a.forgotStep === 1 ? `
+            <input type="text" id="pt-forgot-email" value="${a.email}" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 font-semibold" />
+            <button onclick="actionPlatformForgotStep1('pt')" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold">
+              Gửi mã OTP khôi phục (5 phút)
+            </button>
+          ` : `
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-semibold">
+              Nếu thông tin tồn tại, mã OTP 6 số đã được gửi (Demo: <code>123456</code>).
+            </div>
+            <input type="text" id="pt-forgot-otp" value="123456" maxlength="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-black tracking-widest text-center" />
+            <input type="password" id="pt-forgot-pass" value="FitMateNew2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" />
+            <button onclick="actionPlatformForgotStep2('pt')" class="w-full py-2.5 rounded-xl bg-sky-600 text-white font-extrabold">
+              ✓ Đặt mật khẩu mới &amp; Thu hồi phiên cũ
+            </button>
+          `}
+        </div>
+      `}
+
+      <button onclick="actionDemoQuickEnter('pt')" class="w-full py-2 rounded-xl bg-slate-200/80 hover:bg-slate-200 text-slate-700 font-bold">
+        ⚡ Vào nhanh Dashboard PT App (Bỏ qua đăng nhập khi Demo)
+      </button>
+    </div>
+  `;
+}
+
+// --- 3. ADMIN WEB PORTAL AUTH SCREEN (2-COLUMN ENTERPRISE DESKTOP SECURITY UI) ---
+function renderAdminAuthPortal() {
+  const a = state.platformAuth.admin;
+  return `
+    <div class="max-w-4xl mx-auto my-4 bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <!-- Left Enterprise Security Column -->
+      <div class="md:col-span-5 bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-bold">
+            <span>🛡️</span><span>admin.fitmate.vn · Cổng Nội bộ</span>
+          </div>
+          <h2 class="text-2xl font-black leading-tight">FitMate Admin<br/>Operations Portal</h2>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Hệ thống quản trị kho tri thức RAG, thẩm định chứng chỉ Huấn luyện viên Mức 2 (UC-22) và trọng tài phân xử tranh chấp Escrow (UC-24).
+          </p>
+        </div>
+
+        <div class="space-y-2.5 text-xs border-t border-slate-800 pt-4 text-slate-300">
+          <p class="font-bold text-indigo-300 uppercase tracking-wider">Quy chuẩn bảo mật Admin Web:</p>
+          <p>• <b class="text-white">Không mở đăng ký công khai (BR-16):</b> Tài khoản mới chỉ do Super Admin tạo kèm Mã mời kích hoạt nội bộ.</p>
+          <p>• <b class="text-white">Bắt buộc Xác thực 2 lớp – 2FA (BR-17):</b> Không cho phép đăng nhập qua Google/Apple tự do.</p>
+          <p>• <b class="text-white">Audit Trail bất biến (OR-AUD-01):</b> Lưu vết IP, thiết bị và toàn bộ lượt đăng nhập thất bại.</p>
+        </div>
+      </div>
+
+      <!-- Right Auth Form Column -->
+      <div class="md:col-span-7 p-6 sm:p-8 space-y-4 text-xs flex flex-col justify-center">
+        ${a.mode === 'login' ? `
+          <div>
+            <span class="font-bold text-indigo-600 uppercase">UC-02 · Đăng nhập Quản trị viên (RBAC + 2FA)</span>
+            <h3 class="text-xl font-black text-slate-900 mt-0.5">Đăng nhập Cổng Quản trị</h3>
+          </div>
+          <div class="space-y-3">
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Email nội bộ Quản trị viên</label>
+              <input type="text" id="adm-login-email" value="${a.email}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold text-sm" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-700 block mb-1">Mật khẩu <span class="font-normal text-slate-400">(Demo: FitMate2026)</span></label>
+              <input type="password" id="adm-login-pass" value="FitMate2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold text-sm" />
+            </div>
+
+            ${a.need2fa ? `
+              <div class="p-4 rounded-2xl bg-indigo-50 border-2 border-indigo-400 space-y-2">
+                <p class="font-extrabold text-indigo-950 text-sm">🔐 Bước 2/2: Nhập mã Xác thực 2 lớp (2FA – BR-17)</p>
+                <p class="text-indigo-800">Mở ứng dụng Authenticator hoặc Email nội bộ và nhập mã 6 chữ số (Demo: <code>686868</code>):</p>
+                <input type="text" id="adm-login-2fa" value="686868" maxlength="6" class="w-full px-3 py-2.5 rounded-xl border border-indigo-400 bg-white font-black tracking-widest text-center text-lg" />
+              </div>
+            ` : ''}
+
+            <div class="flex items-center justify-between">
+              <span class="text-slate-500">Số lần nhập sai: <b>${a.failedAttempts}/5</b> (Sai 5 lần khóa 15 phút)</span>
+              <button onclick="setPlatformAuthMode('admin','forgot')" class="text-indigo-700 font-bold hover:underline">Quên mật khẩu? (UC-03)</button>
+            </div>
+
+            <button onclick="actionPlatformLogin('admin')" class="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm shadow">
+              ${a.need2fa ? '✓ Xác nhận mã 2FA & Vào Admin Web' : 'Tiếp tục bước Xác thực 2FA →'}
+            </button>
+          </div>
+
+          <div class="pt-3 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <button onclick="setPlatformAuthMode('admin','activate')" class="text-indigo-700 font-bold hover:underline text-left">
+              🔑 Kích hoạt tài khoản bằng Mã mời Super Admin (UC-01)
+            </button>
+            <button onclick="actionDemoQuickEnter('admin')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold shrink-0">
+              ⚡ Vào nhanh Demo
+            </button>
+          </div>
+        ` : a.mode === 'activate' ? `
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-bold text-indigo-600 uppercase">UC-01 (Luồng nội bộ BR-16)</span>
+              <h3 class="text-lg font-black text-slate-900">Kích hoạt Tài khoản Quản trị viên</h3>
+            </div>
+            <button onclick="setPlatformAuthMode('admin','login')" class="text-slate-500 font-bold hover:underline">← Đăng nhập</button>
+          </div>
+          <p class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+            Admin Web <b>không hỗ trợ đăng ký tự do</b>. Bạn cần nhập Mã mời do Super Admin cấp từ hệ thống nội bộ.
+          </p>
+          ${a.regStep === 1 ? `
+            <div class="space-y-2.5">
+              <div>
+                <label class="font-bold text-indigo-900 block mb-1">Mã mời nội bộ từ Super Admin (Demo: <code>FITMATE-ADMIN-2026</code>)</label>
+                <input type="text" id="adm-reg-invite" value="FITMATE-ADMIN-2026" class="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-indigo-50/40 font-extrabold" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-bold text-slate-600 block mb-1">Họ và tên nhân sự</label>
+                  <input type="text" id="adm-reg-name" value="Admin Kiểm duyệt 02" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" />
+                </div>
+                <div>
+                  <label class="font-bold text-slate-600 block mb-1">Email nội bộ</label>
+                  <input type="text" id="adm-reg-email" value="mod02@fitmate.vn" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" />
+                </div>
+              </div>
+              <div>
+                <label class="font-bold text-slate-600 block mb-1">Đặt mật khẩu quản trị (&ge;8 ký tự, Hoa/thường/số)</label>
+                <input type="password" id="adm-reg-pass" value="FitMate2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" />
+              </div>
+              <label class="flex items-start gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                <input type="checkbox" id="adm-reg-consent" class="mt-0.5 w-4 h-4 accent-indigo-600 shrink-0" />
+                <span class="text-slate-700">Tôi cam kết tuân thủ quy định bảo mật dữ liệu sức khỏe nhạy cảm theo <b>NĐ 356/2025/NĐ-CP</b>.</span>
+              </label>
+              <button onclick="actionPlatformRegisterStep1('admin')" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold">
+                Kiểm tra Mã mời &amp; Gửi OTP xác thực
+              </button>
+            </div>
+          ` : `
+            <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-300 space-y-2">
+              <p class="font-extrabold text-indigo-950">📩 Mã mời hợp lệ! Nhập OTP kích hoạt (Demo: <code>123456</code>)</p>
+              <input type="text" id="adm-reg-otp" value="123456" maxlength="6" class="w-full px-3 py-2 rounded-xl border border-indigo-400 bg-white font-black tracking-widest text-center text-base" />
+            </div>
+            <button onclick="actionPlatformRegisterStep2('admin')" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-extrabold">
+              ✓ Hoàn tất kích hoạt tài khoản Quản trị viên
+            </button>
+          `}
+        ` : `
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-bold text-amber-600 uppercase">UC-03 · Khôi phục Mật khẩu Admin</span>
+              <h3 class="text-lg font-black text-slate-900">Đặt lại mật khẩu Quản trị viên</h3>
+            </div>
+            <button onclick="setPlatformAuthMode('admin','login')" class="text-slate-500 font-bold hover:underline">← Đăng nhập</button>
+          </div>
+          ${a.forgotStep === 1 ? `
+            <p class="text-slate-600">Nhập Email nội bộ của Quản trị viên để nhận mã OTP 6 chữ số (hiệu lực 5 phút).</p>
+            <input type="text" id="adm-forgot-email" value="${a.email}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold" />
+            <button onclick="actionPlatformForgotStep1('admin')" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold">
+              Gửi mã OTP khôi phục nội bộ
+            </button>
+          ` : `
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-semibold">
+              Nếu email tồn tại trong hệ thống, mã OTP 6 số đã được gửi (Demo: <code>123456</code>).
+            </div>
+            <input type="text" id="adm-forgot-otp" value="123456" maxlength="6" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-black tracking-widest text-center" />
+            <input type="password" id="adm-forgot-pass" value="FitMateNew2026" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-semibold" />
+            <button onclick="actionPlatformForgotStep2('admin')" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white font-extrabold">
+              ✓ Đặt mật khẩu mới &amp; Thu hồi toàn bộ phiên cũ
+            </button>
+          `}
+        `}
+      </div>
+    </div>
+  `;
+}
+
+// --- SHARED VALIDATION HANDLERS PER PLATFORM ---
+function actionPlatformLogin(role) {
+  const a = state.platformAuth[role];
+  const prefix = role === 'user' ? 'u' : role === 'pt' ? 'pt' : 'adm';
+  const email = (document.getElementById(`${prefix}-login-email`)?.value || '').trim();
+  const pass = (document.getElementById(`${prefix}-login-pass`)?.value || '').trim();
+
+  if (a.failedAttempts >= 5) {
+    showToast('🔒 Tài khoản đang bị tạm khóa 15 phút do nhập sai 5 lần liên tiếp (BR-17)!', 'danger');
+    return;
+  }
+  if (pass !== 'FitMate2026' && pass !== 'FitMateNew2026') {
+    a.failedAttempts += 1;
+    showToast(`Thông tin đăng nhập không chính xác (${a.failedAttempts}/5 lần – OR-AUD-01).`, 'danger');
+    renderAll();
+    return;
+  }
+  if (role === 'admin' && !a.need2fa) {
+    a.need2fa = true;
+    showToast('🛡️ Mật khẩu hợp lệ! Vui lòng nhập thêm mã 2FA 6 chữ số (Demo: 686868).', 'info');
+    renderAdminView();
+    return;
+  }
+  if (role === 'admin' && a.need2fa) {
+    const code = (document.getElementById('adm-login-2fa')?.value || '').trim();
+    if (code !== '686868') {
+      showToast('Mã 2FA không hợp lệ! Vui lòng nhập 686868.', 'danger');
+      return;
+    }
+  }
+  a.failedAttempts = 0;
+  a.loggedIn = true;
+  a.need2fa = false;
+  a.email = email || a.email;
+  if (role === 'user') state.currentUserTab = 'dashboard';
+  if (role === 'pt') state.currentPtTab = 'students';
+  showToast(`✓ Đăng nhập thành công vào ${role === 'user' ? 'FitMate User App' : role === 'pt' ? 'FitMate PT App' : 'Admin Web Portal'} (UC-02)!`, 'success');
+  renderAll();
+}
+
+function actionPlatformOAuth(role, provider) {
+  const a = state.platformAuth[role];
+  a.loggedIn = true;
+  a.failedAttempts = 0;
+  if (role === 'user') state.currentUserTab = 'dashboard';
+  if (role === 'pt') state.currentPtTab = 'students';
+  showToast(`✓ Đăng nhập nhanh bằng ${provider} vào ${role === 'user' ? 'User App' : 'PT App'} (UC-02 Luồng 1a)!`, 'success');
+  renderAll();
+}
+
+function actionPlatformRegisterStep1(role) {
+  const a = state.platformAuth[role];
+  const prefix = role === 'user' ? 'u' : role === 'pt' ? 'pt' : 'adm';
+  const name = (document.getElementById(`${prefix}-reg-name`)?.value || '').trim();
+  const email = (document.getElementById(`${prefix}-reg-email`)?.value || '').trim();
+  const pass = (document.getElementById(`${prefix}-reg-pass`)?.value || '').trim();
+  const consent = document.getElementById(`${prefix}-reg-consent`)?.checked;
+
+  if (!name || !email) {
+    showToast('Vui lòng nhập đầy đủ Họ tên và Email/SĐT!', 'warning');
+    return;
+  }
+  if (role !== 'admin') {
+    const birthYear = parseInt(document.getElementById(`${prefix}-reg-birth`)?.value, 10) || 2000;
+    if (2026 - birthYear < 18) {
+      showToast('Release 1.0 yêu cầu người dùng từ đủ 18 tuổi trở lên (OI-05 / BR-16)!', 'danger');
+      return;
+    }
+  } else {
+    const invite = (document.getElementById('adm-reg-invite')?.value || '').trim();
+    if (invite !== 'FITMATE-ADMIN-2026') {
+      showToast('Mã mời nội bộ Super Admin không hợp lệ (BR-16)!', 'danger');
+      return;
+    }
+  }
+  if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(pass)) {
+    showToast('Mật khẩu chưa đạt chuẩn BR-16 (>=8 ký tự, chữ hoa, chữ thường, chữ số)!', 'danger');
+    return;
+  }
+  if (!consent) {
+    showToast('Bạn phải tự tay tích ô đồng ý Chính sách Dữ liệu Cá nhân NĐ 356/2025 (BR-16)!', 'danger');
+    return;
+  }
+  a.pendingReg = { name, email };
+  a.regStep = 2;
+  showToast('📩 Đã gửi mã OTP 6 chữ số (Hiệu lực 5 phút · Demo: 123456)!', 'info');
+  renderAll();
+}
+
+function actionPlatformRegisterStep2(role) {
+  const a = state.platformAuth[role];
+  const prefix = role === 'user' ? 'u' : role === 'pt' ? 'pt' : 'adm';
+  const otp = (document.getElementById(`${prefix}-reg-otp`)?.value || '').trim();
+  if (otp !== '123456') {
+    showToast('Mã OTP không hợp lệ! Vui lòng nhập 123456.', 'danger');
+    return;
+  }
+  a.displayName = a.pendingReg?.name || a.displayName;
+  a.email = a.pendingReg?.email || a.email;
+  a.loggedIn = true;
+  a.regStep = 1;
+  if (role === 'user') {
+    state.userProfile.name = a.displayName;
+    state.currentUserTab = 'onboarding';
+  }
+  if (role === 'pt') state.currentPtTab = 'profile';
+  showToast(`🎉 Kích hoạt thành công "${a.displayName}" & Lưu Consent Log NĐ 356 (UC-01)!`, 'success');
+  renderAll();
+}
+
+function actionPlatformForgotStep1(role) {
+  state.platformAuth[role].forgotStep = 2;
+  showToast('Nếu thông tin tồn tại trong hệ thống, mã OTP 6 số đã được gửi (Demo: 123456).', 'info');
+  renderAll();
+}
+
+function actionPlatformForgotStep2(role) {
+  const a = state.platformAuth[role];
+  const prefix = role === 'user' ? 'u' : role === 'pt' ? 'pt' : 'adm';
+  const otp = (document.getElementById(`${prefix}-forgot-otp`)?.value || '').trim();
+  const newPass = (document.getElementById(`${prefix}-forgot-pass`)?.value || '').trim();
+  if (otp !== '123456') {
+    showToast('Mã OTP không chính xác hoặc đã hết hạn (Ngoại lệ 4a)!', 'danger');
+    return;
+  }
+  if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(newPass) || newPass === 'FitMate2026') {
+    showToast('Mật khẩu mới phải đạt chuẩn BR-16 và khác mật khẩu cũ!', 'danger');
+    return;
+  }
+  a.failedAttempts = 0;
+  a.mode = 'login';
+  a.forgotStep = 1;
+  showToast('✓ Đã đặt mật khẩu mới & Thu hồi toàn bộ phiên đăng nhập cũ (UC-03 · BR-17)!', 'success');
+  renderAll();
+}
+
+// --- MODAL 2: PAYMENT CHECKOUT (UC-16: ESCROW PT 1-1 & FITMATE PREMIUM) ---
+let paymentModalState = {
+  payload: null,
+  method: 'VIETQR', // 'VIETQR' | 'MOMO' | 'VNPAY'
+  idempotencyKey: ''
+};
+
+function openPaymentModal(payload) {
+  paymentModalState.payload = payload;
+  paymentModalState.method = 'VIETQR';
+  paymentModalState.idempotencyKey = 'IDEMP-' + Date.now().toString().slice(-6);
+  document.getElementById('payment-modal')?.classList.remove('hidden');
+  renderPaymentModal();
+}
+
+function closePaymentModal() {
+  document.getElementById('payment-modal')?.classList.add('hidden');
+}
+
+function setPaymentMethod(method) {
+  paymentModalState.method = method;
+  renderPaymentModal();
+}
+
+function renderPaymentModal() {
+  const box = document.getElementById('payment-modal-content');
+  if (!box || !paymentModalState.payload) return;
+  const p = paymentModalState.payload;
+  const m = paymentModalState.method;
+  box.innerHTML = `
+    <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+      <div>
+        <span class="text-xs font-bold text-emerald-400 uppercase">UC-16 · Thanh toán Gói tập (Idempotency + HMAC Webhook)</span>
+        <h3 class="text-base font-extrabold mt-0.5">${p.type === 'PT_ESCROW' ? '🛡️ Thanh toán Ký quỹ Escrow PT 1-1' : '⭐ Thanh toán Gói FitMate Premium'}</h3>
+      </div>
+      <button onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold">✕</button>
+    </div>
+
+    <div class="p-5 space-y-4 text-xs">
+      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+        <div class="flex justify-between items-center">
+          <span class="text-slate-500">Gói dịch vụ:</span>
+          <span class="font-extrabold text-slate-900 text-right">${p.title}</span>
+        </div>
+        <div class="flex justify-between items-center">
+          <span class="text-slate-500">Idempotency Key:</span>
+          <code class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 font-bold">${paymentModalState.idempotencyKey}</code>
+        </div>
+        <div class="flex justify-between items-center pt-2 border-t border-slate-200">
+          <span class="font-bold text-slate-700">Tổng thanh toán:</span>
+          <span class="text-lg font-black text-emerald-600">${p.amount.toLocaleString('vi-VN')}đ</span>
+        </div>
+      </div>
+
+      ${p.type === 'PT_ESCROW' ? `
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
+          🛡️ <b>Cơ chế Giữ tiền Trung gian (BR-12):</b> 100% số tiền được phong tỏa tại Ví Escrow FitMate, chỉ giải ngân từng buổi sau khi Học viên bấm xác nhận hoàn thành (UC-18).
+        </div>
+      ` : `
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+          ⭐ <b>FitMate Premium (30 ngày):</b> Mở không giới hạn hỏi đáp AI RAG có trích nguồn, nhận diện món Việt qua ảnh và phân tích Body AI.
+        </div>
+      `}
+
+      <div class="space-y-1.5">
+        <label class="font-bold text-slate-700 block">Chọn Cổng thanh toán (S8):</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="setPaymentMethod('VIETQR')" class="p-2.5 rounded-xl border font-bold text-center ${m === 'VIETQR' ? 'bg-emerald-50 border-emerald-500 text-emerald-800' : 'bg-white border-slate-200 text-slate-600'}">🏦 VietQR<br/><span class="font-normal opacity-75">24/7</span></button>
+          <button onclick="setPaymentMethod('MOMO')" class="p-2.5 rounded-xl border font-bold text-center ${m === 'MOMO' ? 'bg-pink-50 border-pink-500 text-pink-800' : 'bg-white border-slate-200 text-slate-600'}">📱 MoMo<br/><span class="font-normal opacity-75">Ví điện tử</span></button>
+          <button onclick="setPaymentMethod('VNPAY')" class="p-2.5 rounded-xl border font-bold text-center ${m === 'VNPAY' ? 'bg-sky-50 border-sky-500 text-sky-800' : 'bg-white border-slate-200 text-slate-600'}">💳 VNPay<br/><span class="font-normal opacity-75">QR / ATM</span></button>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-slate-900 text-white text-center space-y-1">
+        <p class="font-bold text-emerald-400">Mã thanh toán ${m} · Hiệu lực 15:00</p>
+        <p class="text-slate-300">Bấm nút bên dưới để mô phỏng Cổng Thanh toán trả Webhook IPN có chữ ký <code>HMAC-SHA256</code> hợp lệ.</p>
+      </div>
+
+      <div class="flex gap-2">
+        <button onclick="closePaymentModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-slate-600">Hủy</button>
+        <button onclick="actionConfirmPayment()" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold shadow">
+          ✓ Xác nhận Thanh toán ${p.amount.toLocaleString('vi-VN')}đ (UC-16)
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function actionConfirmPayment() {
+  const p = paymentModalState.payload;
+  if (!p) return;
+  const receiptId = 'RCP-' + Date.now().toString().slice(-5);
+  state.paymentReceipts.push({
+    receiptId,
+    method: paymentModalState.method,
+    idempotencyKey: paymentModalState.idempotencyKey,
+    amount: p.amount,
+    title: p.title,
+    time: 'Vừa thanh toán (HMAC-SHA256 Verified)'
+  });
+
+  if (p.type === 'PT_ESCROW') {
+    state.activeEscrowContract = {
+      contractId: 'ESC-2026-' + Date.now().toString().slice(-3),
+      studentName: state.userProfile.name,
+      ptId: p.ptId,
+      ptName: p.ptName,
+      packageName: p.title,
+      totalAmount: p.amount,
+      pricePerSession: p.pricePerSession,
+      platformFeePercent: 12,
+      totalSessions: p.sessions,
+      completedSessions: 0,
+      releasedAmount: 0,
+      heldAmount: p.amount,
+      status: 'ACTIVE_ESCROW',
+      sessions: [
+        { id: 'S-1', no: 1, date: 'Chờ đặt lịch', topic: 'Buổi 1: Đánh giá InBody & Lộ trình cá nhân', status: 'SCHEDULED' },
+        { id: 'S-2', no: 2, date: 'Chờ đặt lịch', topic: 'Buổi 2: Kỹ thuật nền tảng & Dinh dưỡng', status: 'SCHEDULED' },
+        { id: 'S-3', no: 3, date: 'Chờ đặt lịch', topic: 'Buổi 3: Thân trên & Core', status: 'SCHEDULED' },
+        { id: 'S-4', no: 4, date: 'Ngày mai · 18:00', topic: 'Buổi 1 (Mới kích hoạt): Đánh giá & Khởi động', status: 'SCHEDULED' },
+        { id: 'S-5', no: 5, date: 'Thứ Sáu · 18:00', topic: 'Buổi 2 (Mới kích hoạt): Thân dưới an toàn khớp', status: 'SCHEDULED' }
+      ]
+    };
+    closePaymentModal();
+    switchUserTab('sessions');
+    showToast(`🎉 Thanh toán ${p.amount.toLocaleString('vi-VN')}đ thành công (${receiptId})! 100% tiền đã phong tỏa vào Ví Escrow (UC-16).`, 'success');
+  } else {
+    state.userProfile.tier = `Premium (Đã gia hạn +30 ngày · ${receiptId})`;
+    closePaymentModal();
+    showToast(`⭐ Kích hoạt FitMate Premium (+30 ngày) thành công qua ${paymentModalState.method} (${receiptId})!`, 'success');
+  }
+  renderAll();
+}
+
+function actionSubmitPtReview(sessionId) {
+  const c = state.activeEscrowContract;
+  const s = c.sessions.find(item => item.id === sessionId);
+  if (!s || s.status !== 'COMPLETED_PAID' || s.reviewed) return;
+  const stars = parseInt(document.getElementById('rev-stars-' + sessionId)?.value, 10) || 5;
+  const comment = (document.getElementById('rev-comment-' + sessionId)?.value || '').trim().slice(0, 500);
+  s.reviewed = true;
+  s.reviewStars = stars;
+  s.reviewComment = comment;
+
+  const pt = state.ptList.find(p => p.id === c.ptId);
+  if (pt) {
+    const newCount = pt.reviewCount + 1;
+    pt.rating = Math.round(((pt.rating * pt.reviewCount + stars) / newCount) * 10) / 10;
+    pt.reviewCount = newCount;
+    pt.reviews.unshift({
+      student: 'Lê M. A. (Đã ẩn tên đầy đủ)',
+      rating: stars,
+      text: comment || 'Đã đánh giá ' + stars + ' sao sau buổi tập hoàn thành.'
+    });
+  }
+  showToast(`⭐ Cảm ơn bạn đã đánh giá ${stars}/5 sao (UC-19)! Điểm trung bình của ${c.ptName} đã cập nhật ngay trên Sàn PT.`, 'success');
+  renderAll();
 }
 
 function renderAll() {
