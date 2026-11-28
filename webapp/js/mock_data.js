@@ -1,13 +1,20 @@
 // ============================================================================
 // FITMATE (KHỎE CÙNG BẠN) - CENTRALIZED MOCK DATABASE & INITIAL STATE
-// Covers all 11 Domain Entities (Appendix A) & 18 Use Cases (UC-01..UC-18)
+// Covers all 11 Domain Entities (Appendix A) & 24 Use Cases (UC-01..UC-24)
 // ============================================================================
 
 window.FITMATE_INITIAL_STATE = {
   currentRole: 'user', // 'user' | 'pt' | 'admin'
-  currentUserTab: 'dashboard', // 'onboarding' | 'dashboard' | 'nutrition' | 'plan' | 'rag' | 'marketplace' | 'sessions' | 'privacy'
-  currentPtTab: 'students', // 'students' | 'schedule' | 'packages' | 'chat' | 'wallet'
-  currentAdminTab: 'rag_kb', // 'rag_kb' | 'pt_verify' | 'disputes' | 'ai_logs' | 'finance'
+  currentUserTab: 'dashboard', // 'auth' | 'onboarding' | 'dashboard' | 'nutrition' | 'plan' | 'rag' | 'marketplace' | 'sessions' | 'privacy'
+  currentPtTab: 'students', // 'auth' | 'students' | 'schedule' | 'chat' | 'wallet' | 'profile'
+  currentAdminTab: 'rag_kb', // 'rag_kb' | 'pt_verify' | 'disputes'
+  // 3 Independent Per-Platform Auth States (UC-01, UC-02, UC-03 tách riêng từng giao diện)
+  platformAuth: {
+    user: { loggedIn: false, mode: 'login', regStep: 1, forgotStep: 1, failedAttempts: 0, displayName: 'Lê Minh Anh', email: 'minhanh.le@uet.vnu.edu.vn', pendingReg: null },
+    pt: { loggedIn: false, mode: 'login', regStep: 1, forgotStep: 1, failedAttempts: 0, displayName: 'HLV Trần Hoàng Nam', email: 'hoangnam.pt@fitmate.vn', pendingReg: null },
+    admin: { loggedIn: false, mode: 'login', need2fa: false, regStep: 1, forgotStep: 1, failedAttempts: 0, displayName: 'Doãn Minh Hải (MSSV: 24021454)', email: 'admin.hai@fitmate.vn', pendingReg: null }
+  },
+  paymentReceipts: [],
 
   // 1. Entity: Hồ sơ người dùng (User Profile) & 2. Mục tiêu (Goal)
   userProfile: {
@@ -60,7 +67,7 @@ window.FITMATE_INITIAL_STATE = {
     }
   },
 
-  // Quyền chia sẻ dữ liệu với PT (UC-04 / REQ-09 / NĐ 356/2025/NĐ-CP)
+  // Quyền chia sẻ dữ liệu với PT (UC-06, UC-07 / REQ-09 / NĐ 356/2025/NĐ-CP)
   privacySharing: {
     assignedPtId: 'PT-01',
     assignedPtName: 'HLV Trần Hoàng Nam',
@@ -120,7 +127,7 @@ window.FITMATE_INITIAL_STATE = {
     { id: 'LOG-3', mealType: 'Bữa phụ chiều', time: '16:00', name: 'Sữa tươi tiệt trùng không đường Vinamilk', portion: '1 hộp 180ml', cal: 110, p: 6, c: 8, f: 6, method: '🏷️ Mã vạch 8934673100124' }
   ],
 
-  // 4. Entity: Kế hoạch tập luyện & thực đơn tự điều chỉnh hằng tuần (UC-07 / REQ-05)
+  // 4. Entity: Kế hoạch tập luyện & thực đơn tự điều chỉnh hằng tuần (UC-09 / REQ-05)
   weeklyPlan: {
     version: 'Tuần 4 (v4.2 – Đã tự điều chỉnh & HLV Hoàng Nam duyệt)',
     complianceRate: 92,
@@ -155,7 +162,7 @@ window.FITMATE_INITIAL_STATE = {
     ]
   },
 
-  // Ảnh cơ thể phân tích AI định kỳ (Release 3.0 - FE-6 / UC-12)
+  // Ảnh cơ thể phân tích AI định kỳ (Release 3.0 - SF-06 / UC-12)
   bodyPhotos: [
     { id: 'IMG-01', date: '15/10/2026 (Tuần 1)', weight: 58.0, waistEst: '71,5 cm', bodyFatEst: '27,8%', postureNote: 'Hơi đổ vai trước nhẹ (Forward Shoulder)', encrypted: true },
     { id: 'IMG-02', date: '11/11/2026 (Tuần 4)', weight: 55.8, waistEst: '68,2 cm (-3,3cm)', bodyFatEst: '25,4% (-2,4%)', postureNote: 'Trục vai và lưng trên cân đối hơn rõ rệt', encrypted: true }
@@ -169,7 +176,7 @@ window.FITMATE_INITIAL_STATE = {
     { id: 'DOC-04', title: 'Phác đồ Thực đơn Giảm mỡ Bền vững cho Sinh viên & Văn phòng VN 2026', category: 'Thực đơn Mẫu VN', version: 'v1.0', chunks: 315, status: 'PENDING', approvedBy: 'Chờ Admin duyệt & băm Vector', updatedAt: '10/11/2026' }
   ],
 
-  // 7. Entity: Hội thoại RAG Chatbot (UC-09, UC-10)
+  // 7. Entity: Hội thoại RAG Chatbot (UC-10, UC-11)
   ragConversation: [
     {
       sender: 'ai',
@@ -270,7 +277,7 @@ window.FITMATE_INITIAL_STATE = {
     ]
   },
 
-  // Danh sách học viên của PT Trần Hoàng Nam (PT App Dashboard - UC-16 / REQ-10)
+  // Danh sách học viên của PT Trần Hoàng Nam (PT App Dashboard - UC-20 / REQ-10)
   ptStudents: [
     {
       id: 'STU-01',
@@ -316,14 +323,14 @@ window.FITMATE_INITIAL_STATE = {
     }
   ],
 
-  // Tin nhắn Chat In-App gắn với Kế hoạch giữa PT và Học viên (FE-8 / UC-16)
+  // Tin nhắn Chat In-App gắn với Kế hoạch giữa PT và Học viên (SF-08 / UC-20)
   ptChatMessages: [
     { sender: 'pt', name: 'HLV Trần Hoàng Nam', time: '08:15', text: 'Chào Minh Anh, anh thấy trên Dashboard FitMate tuần qua em đi bộ đều 7.900 bước/ngày và giảm 0,4kg rất chuẩn! Chiều nay 18:00 mình tập Buổi 5 nhé.' },
     { sender: 'user', name: 'Lê Minh Anh', time: '08:42', text: 'Vâng anh Nam! Hôm qua em hơi mỏi gối phải nên em hỏi AI RAG, hệ thống đã đổi bài Squat sang Glute Bridge trong kế hoạch Tuần 4 rồi ạ.' },
     { sender: 'pt', name: 'HLV Trần Hoàng Nam', time: '08:50', text: 'Anh vừa bấm duyệt phác đồ đó trên PT App rồi. Trưa nay ăn Cơm tấm em nhớ chọn phần ít mỡ hành như gợi ý trong app nhé!' }
   ],
 
-  // Khiếu nại giao dịch Escrow trên Admin Web (UC-17, UC-18 / REQ-15)
+  // Khiếu nại giao dịch Escrow trên Admin Web (UC-21, UC-24 / REQ-15)
   adminDisputes: [
     {
       id: 'DSP-104',
