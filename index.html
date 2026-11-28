@@ -55,7 +55,7 @@
         </div>
       </div>
 
-      <!-- 3 Platform Switcher Buttons -->
+      <!-- 3 Platform Switcher Buttons (Mỗi phân hệ có màn hình Xác thực UC-01..03 riêng) -->
       <div class="flex items-center gap-1 bg-slate-800 p-1 rounded-xl border border-slate-700 w-full sm:w-auto justify-between sm:justify-start">
         <button id="role-btn-user" onclick="switchRole('user')" class="flex-1 sm:flex-initial px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 shadow transition flex items-center justify-center gap-1.5">
           <span>📱 User App</span>
@@ -97,25 +97,28 @@
           </div>
         </div>
 
-        <!-- App Header with Secondary Screen Pills (Profile, Plan, Privacy) -->
-        <div class="px-4 py-2 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <button onclick="switchUserTab('onboarding')" class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center border border-emerald-300" title="Hồ sơ & Sàng lọc PAR-Q+">
+        <!-- App Header with Secondary Screen Pills (Profile, Plan, Privacy, Logout) -->
+        <div id="user-app-topbar" class="px-4 py-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <button onclick="switchUserTab('onboarding')" class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center border border-emerald-300 shrink-0" title="Hồ sơ & Sàng lọc PAR-Q+">
               MA
             </button>
-            <div>
-              <p class="text-xs font-extrabold text-slate-900 leading-tight" id="user-app-header-title">Tổng quan Hôm nay</p>
-              <p class="text-xs text-emerald-600 font-semibold leading-tight" id="user-app-header-sub">🔥 14 ngày Streak · Giảm cân</p>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-900 leading-tight truncate" id="user-app-header-title">Tổng quan Hôm nay</p>
+              <p class="text-xs text-emerald-600 font-semibold leading-tight truncate" id="user-app-header-sub">🔥 14 ngày Streak · Giảm cân</p>
             </div>
           </div>
 
           <!-- Top-right quick actions inside mobile app -->
-          <div class="flex items-center gap-1">
-            <button onclick="switchUserTab('onboarding')" id="top-pill-onboarding" class="px-2 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50">
-              🩺 Hồ sơ
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="switchUserTab('onboarding')" id="top-pill-onboarding" class="px-1.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50" title="Hồ sơ & PAR-Q+">
+              🩺
             </button>
-            <button onclick="switchUserTab('privacy')" id="top-pill-privacy" class="px-2 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100">
-              🔒 Quyền
+            <button onclick="switchUserTab('privacy')" id="top-pill-privacy" class="px-1.5 py-1 rounded-lg text-xs font-semibold bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100" title="Quyền riêng tư NĐ 356">
+              🔒
+            </button>
+            <button onclick="actionLogoutPlatform('user')" class="px-2 py-1 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-700" title="Đăng xuất để xem màn Đăng nhập / Đăng ký / Quên MK của User App">
+              Thoát
             </button>
           </div>
         </div>
@@ -127,7 +130,7 @@
       </div>
 
       <!-- NATIVE MOBILE BOTTOM TAB BAR (5 Primary Tabs) -->
-      <nav class="bg-white border-t border-slate-200 px-1 py-1.5 grid grid-cols-5 gap-0.5 shrink-0 select-none">
+      <nav id="user-app-bottomnav" class="bg-white border-t border-slate-200 px-1 py-1.5 grid grid-cols-5 gap-0.5 shrink-0 select-none">
         <button onclick="switchUserTab('dashboard')" id="u-bnav-dashboard" class="flex flex-col items-center justify-center py-1 rounded-xl text-emerald-600 font-bold">
           <span class="text-base leading-none">🏠</span>
           <span class="text-xs mt-1">Hôm nay</span>
@@ -156,8 +159,8 @@
     <aside class="w-full lg:w-96 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-4 shrink-0">
       <div class="border-b border-slate-200 pb-3">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Bảng Điều khiển Kiểm thử Luồng Mobile</span>
-        <h3 class="text-sm font-bold text-slate-900 mt-0.5">Chuyển nhanh 8 màn hình của User App</h3>
-        <p class="text-xs text-slate-500 mt-0.5">Trên điện thoại thật chỉ hiện khung Mobile. Bảng phụ này giúp nhóm mở nhanh từng Use Case khi thuyết trình với giảng viên.</p>
+        <h3 class="text-sm font-bold text-slate-900 mt-0.5">Chuyển nhanh 9 màn hình của User App</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Bao gồm màn hình Đăng nhập / Đăng ký / Quên mật khẩu riêng của Học viên (UC-01..03). Bấm từng nút để chuyển nhanh khi thuyết trình.</p>
       </div>
       <div id="user-flow-jumper" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-1.5"></div>
       <div id="user-srs-context-box" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5"></div>
@@ -180,22 +183,27 @@
           <div class="hidden sm:block w-20 h-4 bg-black rounded-full"></div>
           <span>5G · 🔋 94%</span>
         </div>
-        <div class="px-4 py-2.5 flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-full bg-sky-500 text-white font-extrabold text-xs flex items-center justify-center">
+        <div id="pt-app-topbar" class="px-4 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-8 h-8 rounded-full bg-sky-500 text-white font-extrabold text-xs flex items-center justify-center shrink-0">
               HN
             </div>
-            <div>
+            <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <p class="text-xs font-extrabold leading-tight">HLV Trần Hoàng Nam</p>
-                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-bold">✓ Đã xác minh</span>
+                <p class="text-xs font-extrabold leading-tight truncate">HLV Trần Hoàng Nam</p>
+                <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-xs font-bold shrink-0">✓ M2</span>
               </div>
-              <p class="text-xs text-sky-300 leading-tight" id="pt-app-header-sub">FitMate PT App · 12 Học viên đang kèm</p>
+              <p class="text-xs text-sky-300 leading-tight truncate" id="pt-app-header-sub">FitMate PT App · 12 Học viên</p>
             </div>
           </div>
-          <button onclick="switchPtTab('profile')" class="px-2 py-1 rounded-lg bg-sky-900 border border-sky-700 text-xs font-semibold text-sky-100">
-            🎓 Hồ sơ
-          </button>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="switchPtTab('profile')" class="px-2 py-1 rounded-lg bg-sky-900 border border-sky-700 text-xs font-semibold text-sky-100" title="Chứng chỉ & Gói tập">
+              🎓
+            </button>
+            <button onclick="actionLogoutPlatform('pt')" class="px-2 py-1 rounded-lg bg-rose-600/90 hover:bg-rose-500 text-xs font-bold text-white" title="Đăng xuất để xem màn Đăng nhập / Đăng ký Đối tác của PT App">
+              Thoát
+            </button>
+          </div>
         </div>
       </div>
 
@@ -205,7 +213,7 @@
       </div>
 
       <!-- NATIVE MOBILE BOTTOM TAB BAR FOR PT APP (5 Tabs) -->
-      <nav class="bg-white border-t border-slate-200 px-1 py-1.5 grid grid-cols-5 gap-0.5 shrink-0 select-none">
+      <nav id="pt-app-bottomnav" class="bg-white border-t border-slate-200 px-1 py-1.5 grid grid-cols-5 gap-0.5 shrink-0 select-none">
         <button onclick="switchPtTab('students')" id="pt-bnav-students" class="flex flex-col items-center justify-center py-1 rounded-xl text-sky-600 font-bold">
           <span class="text-base leading-none">👥</span>
           <span class="text-xs mt-1">Học viên</span>
@@ -251,7 +259,11 @@
   <!-- PHÂN HỆ 3: ADMIN WEB (RESPONSIVE DESKTOP & MOBILE WEB PORTAL)         -->
   <!-- ===================================================================== -->
   <main id="role-view-admin" class="hidden flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-5">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- ADMIN WEB DEDICATED AUTH PORTAL (UC-01 Kích hoạt mã mời, UC-02 Đăng nhập 2FA, UC-03 Quên MK) -->
+    <div id="admin-auth-portal" class="hidden"></div>
+
+    <!-- ADMIN WEB AUTHENTICATED DASHBOARD -->
+    <div id="admin-dashboard-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       
       <!-- Admin Web Left Sidebar (Responsive: horizontal scrollable pills on mobile, vertical sidebar on lg+) -->
       <aside class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
@@ -260,16 +272,19 @@
             <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Phân hệ 3 · Admin Web</span>
             <h2 class="text-sm font-bold text-slate-900 mt-0.5">Cổng Quản trị Vận hành</h2>
           </div>
-          <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">FE-9 · REQ-15</span>
+          <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold">SF-09</span>
         </div>
 
         <nav id="admin-sidebar-nav" class="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0"></nav>
 
-        <div class="hidden lg:block p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
           <p class="font-bold text-slate-800">👤 Quản trị viên trực:</p>
-          <p>Doãn Minh Hải (MSSV: 24021454)</p>
-          <p class="text-emerald-700 font-semibold">• 100% câu trả lời RAG có trích nguồn</p>
-          <p class="text-indigo-700 font-semibold">• Duyệt PT 2 mức (XĐ7)</p>
+          <p id="admin-active-name">Doãn Minh Hải (MSSV: 24021454)</p>
+          <p class="text-emerald-700 font-semibold">• Đã xác thực 2FA (BR-17)</p>
+          <p class="text-indigo-700 font-semibold">• Audit Trail bất biến (OR-AUD-05)</p>
+          <button onclick="actionLogoutPlatform('admin')" class="w-full mt-2 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">
+            🔓 Đăng xuất (Xem Cổng Đăng nhập Admin)
+          </button>
         </div>
       </aside>
 
@@ -278,6 +293,15 @@
 
     </div>
   </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: THANH TOÁN GÓI TẬP (UC-16: ESCROW PT 1-1 & FITMATE PREMIUM)    -->
+  <!-- ===================================================================== -->
+  <div id="payment-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="payment-modal-content" class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-md w-full overflow-hidden max-h-[92vh] overflow-y-auto">
+      <!-- Rendered dynamically by app.js -->
+    </div>
+  </div>
 
   <!-- SCRIPTS -->
   <script src="js/mock_data.js"></script>
